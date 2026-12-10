@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAABxpklEQVR42u29d5wdZ3U+/pz3nZlbtqt3yb033G0wNsU0E0qAQAgtBQiQkASSQBKSkIRAIEBCIAkJLT9CBxM6GIMBGze5W7Ys2epdq11tvffOzPue8/vjnfLO3ZUsyZIx+WY/Clnf3b13yplTnvOc5wCzfRGOztfRep//+zqmX/QLuYv0xLYeOhrHQL9Uzwwd+D/pF+gA6P+cyuFcJTqie/G/8yIffYs+ShfxWDwYj91EjrWrpsfzZh/dS3BUrg7N9st0CAGIfkGPJv0Cb+rjkITSAV6ko/RWj/0X6GicMh3t+0qHfMWOLLI8gYIR/eI+5XGIEfQEucr/a2uno+chju4z8TgUX7+QspGOxefRo8Xpw72adJRO/hglMYebNR9rY6KjdAcP6W2PRSR7fM7/qKcg9Njs5vF0JPR4uoTH4ZPo8TrJx1IhH61b+7i5h6NYABOO8cNBx+YBetTwSYf5icfO6A/rvj5x8pWjj6bTITxAR/020LG808euDqLDdzP0OHiCY2d69NiuJj1RC7/H7v/oEM798cEn6LEHPjqmBnhozuAX1Qh8HPzooTwtdDgWdlgoIh2j6/g4xGZ6XKzwieCHjro/PvSyjuiIPp0AeVwukHS9QET5kchh//njdpxH8svF6zO/meXqgyDuhyLiLoYcxYM/tpfuyLpWs74TkQbp/0OYD365SSki/YvypI8rTCIASBGRsC1e1+GKsOc43bcA0VKlDUXLuNaEABACZw8QqfwNhEDuRREhQCDZ00YKlL1QfBYgVDwtRAQSEcmeTudgyX0AEXluTAQgUp4tAywAoBQRiMCgzEWLFN8W7+mOjAgCEogiIiJhAYEIzk0SiWcExK0WJRttGkpnOBnfkkxuTePNxaNOSkEgwjiwHzoyP3Hwdzikv3yMHokAkBawu5GEofr8C2qLrtCDp6nGClHNhI1JE7ap2IQtixgIQ0Qg+cWUzOs6QxEWYRII2BlEZhn53QURSEE4exFESgMkAPJLnN0W96K7b0D2n/7CCJEzCGeRRKQ0kQKRZMdFICXZXzoTKY3MvSIiRERKiwhBQSmCAhEplVuUUkrpQKkgCALVqKtAGWUmZOqR9s77JrbdO737BuadueVpyU7qmMTHx91zZDcJAKLBS3tXPFfNudzW58edVjy11yYTMB3YFGCQcwP5PwGEuzMooux8hfMI7aUr2eMuIA2AwJJdGQVShZlJZjGo9ogK81LlJfUsAFCZY8hsSJFS+Y+IoIDSFP33ce8Ace5NZZ+ldHY8mS9UIAJpIa11qKNG1Bxo9vY06nUdb423f39s3denhm/Mb5qG2GOdVx1r41BEzhlSc/Fzaye8lpsnJ52JzuROaY+DY5AipbI7nV1XhnDm+YnIOQ9yYQTO+efOzL2UP5vuYc1uPAgK5JwECSSLGvkDLkBpIPnjm1uYAlR298t77H5BCJS5H1JwwcjdbNL5Pc5CZ2lw+UeTM9DsdeWOEeJ+k0EapN0bEmlACTRDkwrCnoG+OXP7e00wtnb4rv8c3fgFwJLSwgLwY88q5ADmciyNgzLrrs+7sn7879rek9uT28zUTnBCFAAinOYGYHOHkR+qsxXSEAaYQFkCT5md5LFd8jviYknm/bNHWUSym8T5A188vi4wIQtAUELkHIKAymyjNA7J76jKyorsmSdynsN9fA7fExEoPwwUoSb3GUJCigiZOxH3izr7e62FAogiFYAUKQ0KhAm61hyaP2/R3GDfbbtv+buJ3dcDINJypC4k95MHzByOGdpECmLDxqqe099phy6aHt3Mk1tdqIUwhCG2CB8ikj2XJMLFoyDkgj4zUf68Fs97lqjmHyfsflcAgvLOlvLgUhSLyuUnUt4VIqg8i3WZKaH8X5U/nbp8sbyQlIcDyr7P3VH2ehZXiJT2/sSZi0ueihNxgY9IEVEgQplDIkUqJB0SaWYFXW/OXTzQX5Pt39p7698k7UdIaeFHyUIeNXzIUQ8rB3jT7Gr2LntF44y3T0zuj0fWAZacqxBLQJaZkrs2riRxWSSELZjzxI5czZ9feuRJBmW5SB4iMuMoc4488S3RE+p+SJxFlh/kDNTVNHmgyeJU7ghJZdGqyytTEYl8H+M8i3J5LZV5TBl9umEB0qQD5/xABGjJchRFKsj+6YhZiW70L1wxEE5N3v63Ixv+gwgC5SXaRwfSoKOcwpAWsUr1Dp71Ll7w7PHd90s8AiJwAjaZzwDnH2sLF5DfQnfPuHrJnLsnVH5bysy0NBohKJfH+kllXle6CpO917N8oqwp3U2lrDKR7J0JRERanHHk2JTA5RaS5xx5kSIQKMrqHiIKxOVSzjGICASS+QmQgqvJsyQmOx5yBpcbB5TOkCEVKBWSiiwjaM5dtOI4u+HTO372B4J2EccPN894PBJSZxlBbfnARR/rYP707tuzlJA7EAMIWCA2v+9FEpo/m1mpQpX6g/IaRCi3Eq7ESvJPlnKAJA/5JaSRuZkMHHGpRZad+OUr5QVz/mIGWbgMAEBmMUWSmYeePKUgJcxUYieunFF5mZx/epnBZLkLBL4L8eoagDSRJtJQGhQ4S6WgAYpYgnnLT+qJH9z2g1em7Y1EgYg5WiUMHQqQ0mVrs2cupEVsNHhV//nvGxvbafY/DBWCE0gC2OyOZolnbhxZDmGzwEEg8R9iyY2jCNJ5Yi9SfQaogL/KCFJ6DRSB3z2meRYgUphFdqvEvywZ4FZgXS40ZGaa+Q7petZJZ+lyUVeTzhyJ0pU6PLP8otgBJC+zSEHpPFRl+TJIEwXZG7qKRoWka0SBsO5ddPxAMLb7R78Vj91yZCnqrDagjw6aTlrE1oaeNnDxv+wfWW/HNxEROIYkkDSPFBaw+TfuNuRRpnQhkr1S/o57yt2L7n049zr59xl6Uf4nAIjN/8S9Q/7+mTHk3xcRzX0Ec55+CsAgzuvM4miRpUoiAgYxucOQ/NhEqDhaKqJkll3lD4nk0G1++g6zEZYCTJPqOZYXiskdEhtIKsJKIZ4YjtXAgrNfF++510w/QqT9e02HbxlH0huf3ceQgnDQPKP/ks+M7XuQp3dDEdJ2dnvEu6mVOCK5GygORHkG4aFS5B8tlw5DpHTp3bU65bUxVa8QOSjMi0GFW8rfofxDz125MjhLRFSBmIg4FJwkOwznXSoPjmR/6OKOkizXKVPsEp8VBVLOP+XYjIe3QjsXgrzwIR1CBYBWQU0Q1gYWzRmcs+c7V6et+x97iYvD5XnI7FWrBOHSwUs+s3982E5tARFsB5wCFlzcbJPXHc49eOiNf4cqrVnJoQbn24swRHlaV8VGxRWZ4r0nKulqFsgBHx4l8iy1CGxSqSMoB8ccuuW6N84upSinlYeaKyqPTHmFscpikNdUyTGSDLgT0hmsnoM5WdpLVHIgs/hCgM4SVRWpoMaiawNL5zTS3df9io23ekX4YdxW/z/1Y81dSEF0/7kfnUYt3b8WROAOOEbWHLEQW7rHAt4QLvFvkkoEKTFMyfM0oTJA5GlK1l6T7gAk3v+S55lQYCV+H9xFgbx1VwQIokq+nN/HDJOtGKWUIbKMaJnzlyLeZfdeytPPfof9IydwjgBnzw9l0UdyzJ+pOCQprwNBhC0pMp0p9CzvX3zZ9KYvgeTQc4NZnYQ+3PSi8j1piO096Y/SwQs6u24lpWA7kBRiwM4mbBksnbcgyc2lqEhRxngR70dUue6lv5H8eRXvnT32Q/ZByK1n5i0sYNP8QwkV4yvCFnKQc+aL3hsSCZXtX8kdl2evGbjvitj8smTvWjwzTFScOUOKpCQ/TXIlknucrAhTceTCWXNZq2RyJFpwTqM2r737uq7kYxbizwy3cYQJKc2WatSGLtcn/WFrx80EFtuBJBCTOwxTSTiK3Co7Wz+I+Glj5br7jZS8ZV/UsZynIHmQKosrqR6ulP6/sKouOygtjOAbDfkWw55jy2NegfMWn0UZ38DrC3KB6Hn2CpLcqrL8gEquQnbLiwsoIgJhyvFlcqBAwWTI/lSUVp2p0YHjnmP2rTPTDx3cPo4c5zgo3kUgItXbd8F/T03u5vYOCIPj3CzyaCI53iW+f0YF25j5JVRiX5kVigcP+Mh4ceNkBtpIXurqN0py1LwbM82DWIWR5cOslEMj/vtTEbSkay7CRcUyZfYJelQEugwxce+QAV86+3gB/NQ17+UU4AeUBjQK/AMaKiBdA0W6Z/FQb2PfD69iO+LjjIf1pY/UcBSEG8tel/aebvavAQHc8ZIM45VhxT90+23k8b40oPxBIZTXtHwWixfYMxKZgYax59VR8n2oMMdqUlwamVT9hO8wuArGS9kFhlCGUXj5QYa+5F6wqIaICULZxckJIFSEp+LhqKYjKGBlzhsOXKQp+YFzViELQMrGU2rg+LqO4uEbZnUehzIKpI/Y36hgoTr+j5Ox+yEmR8dtFlNg86vfFR3gwRVeKSG5ZWRAUEaiyAO8f3Gpcue8bkLpXYp2uRQRWqgCHRfpcPFEcyXoSFeCKV3PfdFQc93dLouvpKsV860eqkhpb2xz0FbyZ0yyjMRPX7pyYckh4zLmFoCfTlpjjcVXpju+y2YkhwmOnuc4mNuA1Fa+1dQWyPQWgCEpxGapaIHzCHupgFRAKnfaZXxhzxTI8wHFZVVESmnl/i9rz4v/3HOJvYqHhfjhpnhjFzWKYoQyvIEIIC6dsHjBRLmv/NPJ0X8ygy5vXjd9XrzERWZDceBDedlJuedKZua/+ZV05p7zFqCk9DiOeOAeCZtQY26jZ268+wc5o+EoGQcdNBVR4VJ9/FvSsfuBwm0Yr2qtol4FkXqWShJZwVlcguyp9HrspLRWFERslHQgCQkrBKSVkiJdd8gmeYUMSVkR5O6dsnpSypSzzIFyt9wVqpRWQVit9+B2mFs24p1j8jDmxE1YI1s2oFAo69RPmacKzSofKKfNKB1WLNtc84Fp1z7mT/cPzr14td+aNvWHSogrkACjthSjSYzpkiOUrWSbcyolK3V2+9TR2dzSX5fqvoj/zsPN/L0/mYUpiXxI/+l2FpmGMCwWNdc9cY5JDcRy0JQHbZ1Hb16/oX7k9Z3Rh8iUiRkLKfWYsaKDvE1MrsPwG2KK2ao/Cm67hoNYxPYtVl2bce27dgzjHYbpFGrQWsIoRZlRUopfqcAkmzjn3Jae0SBIOydM++//uV3j185FyvnXnbp6V98aKMerLEt1g24zQoFps5lW/+ozK10o+kcw0xXyneSqmCylMpDByQMeZu5ZEbJM8PZUBWeI/IXCXudMwAEy5IwaiypgItpx/yqZAttGAQVCxMFf7XwOZcMLQOhSbX/3Ll6MGg67cCSPnjQTD1vvOVsVBbmSvtRSk/CCEPs3kGf+XdMjgtbBBHCCD3N/FHomtcrLCNfWl6sLietw7qZlA988LXnnLnUWNy8euN1199HfU1r04KQCZ/4cwA+x2PyHDL7sz+j0Yrq3ngfQyVPZtMrsfyVApUoQbOPN5Sl0kyzrSxYQ2qREFxL011gFtiMW+mmmFXMNlDBh1f9yjmNxWPteLBRO61ncZyyEU7YF12Tkraeg7kVZpA/XZZ78CzJZZ+ymru+uCMiqNfydC1n1hWOAbmoBnnD+JlluNWnWkd1M5G88GVP/+1XXGYYd6/Z+ZLX/tPo6KgKwaZ6RcmXdeSjbByzwxxSXR9f5vEzEwnJhw2zlfDlUpWulndRTXCFWthFyixR4Bl0AfeKYUktrIIRQDDNScIcKV2n0LrkQVRLrCb9D8ufd07P4rY1g1Ft18TkP228OaQothKnzNYfxa8czCxSVlQmyMVJzcg5coeqCKSQCXuQd+9zy0ChUqrKVzzLUEFkY1l+8soP/OUrLeHBh/a+6FUfGN47rGuwqfUajKr4Xjws4LAgdHWY6Llbm8t5E4NKHyhd2Atm3lkvUeoeL6EZXEapbNMrRxnzJ7qrN0fF9L1hWIZlmjDmvN4Vb1r0lBNqC8ZNIkxsqWU5pPBDK59/Yd+yyU7aUMEwT7/6ga/cP7JbWx0bJKlYKciL5FetKKAtb4pOuJJ45QM6joUCZvEAoK5VhF7DpogjBUVFqcySlC4qFFIBEKig9t6/+p0lSwfWrh/51Vf9446tO3SdrLH5zolQa+3xXGjWobcD6QPSkRsHKnsbqxHhQJ9SlYIvN6RVuy/FsqIZ9uUVu8XMjMCDIP28z9E+LGMiTU9sLPzHVc9/9fzz/+W4F57dXLovbsdWhOlDq665oH/plDG9YbizNfWKu77y4NRIr262EzappJxNe0g1F/KX6WQkeXiCE9mwjbjhl3wqv+gAZHRnKjVPbaF92GUi1S3lKl+BrkBK6ZA78Vvf8uJfec5pd68ZeelrP7Rp4w7dE9rUKKV1WBMJzHhi20I6yF2ZW3Iih9iMlcdiHEK+cNTMJGdGIUOYjUlRzTVz6ObR0H7KkQYqnmPO8JDsrSwjtWyMtNN0ruoJoSfipKlqHzrumif1Lmsb+7ETX/CkniWTselVwXA6/Rt3f+3+fcO91GhbSVMxlowlZj+hEo9cTTM6zCWJLLMN50rYuQ0Y635diQhMLNzWWtXqffW+BbWeOVGjL6z3hVEj0Dl5iEiqluHWB4AUkWZoavQ//SkXbNoy+do3vO+Rh9YHvYGw0mHEKeyEXbB4yW++8flPueoCieF4ql5KSIf89B/aOOSMnmygKOSZlkjSvSUJ3hIa8tsrJF03vWCaZ4HrgEdcZi2SwejFmrWyscVIjHQU1zi8YXjj93rXP2fhya3U9FDtA8c9b0c8cW7PoilresNgdzz9a3d+5cGJvf260UpZ8qkJY3I9kbz/68KnZS4Dd47NsVRoVuSIn5mWsBjrvmtBKOpdWutfHDXn1noWUTg03ZqeHNttW1OIJ5FOAilCUSEpsLVGyqCDIkC4NTAU9Lz5nZ80aWfHhu1hb40ts9GwdMopy1/7iqte9ZJLli7pn27Zc6965yPrNqlawCU7xR5STnmQcUh6NJxUZJbapaqagwo1rwI1FxmCnrEyGgBZRk8dUYDUFsv1RHl/S17a4fDGviZFEVnO3s8ykhSJghVlmP9w3XcDrZ4578TJtpkTNueHzcnU9Ohg2LRefte194/uHQgbHZOR3R1yakzRhCDL6OsNo1DFCWutcgy4milTxj9JDHqbIQBrRUSMlQX9qhYFQe+ycOAE6jlh/tKTTlo175RVAysW99WCVCMh2L3D+7dt375h844HHtyyd9sOjlvoqesoYvZ1/stSlhRv2bwFNlG9PenEJMScc9F5b/nNq59/9dlz59XdIbU6iUlTFKyOfArusLKHWYxDHt1EuAIykMxiGUAFOSqTewUxpDSpsNxrVkDrIiIUBrR8PjbuFps9lW7Xs78mLUOJRNCs04oFSjjrrYCyFrcVSkUgCixvWvOdfzntec9eeOJEx1iWoVq4J5n+1du+umZ8eEA3W6kteDkiJCA3b5elECxRqFYsbj60acoy+wyzUpSEwAJjMdgXLppXZxbLrHXQU9ef+cItH/nkDWrBs1etnPv8p5/+gqtPP+PkuQN90ayXdWSMb7r57q9+9Tvf+N5tk3sn0N/QClaI8rACpUGKTUdpJq04NedeeNZvvvKZz33WxSuXIDXYvTu+/8Etd9xx31e/ddvmDVuoFjBzPnSV8eUO0SwO1pV9NAiNDmhIRN3k4JJ+rMEmqPXZYI7YCRUERDn7QKRIUa2lwT46NaLRCUmMlCuJUG6schhbI6K5/RQGnkoZIE5IQ8E4dgUpa+xv3fXNfz/nmucvORmCnVNTL7nja/eO7hnU9XZqC10QyhXn2GaqxO4EklQWzK3VIr13f2wt+/qJRV1CRD31YN5QpEg6ie3rrY2OTv7en37q69euHlx+wl/9wXNf86tnLl3U4w5+bGz657esvf3uDY9s2bNzx8406cwZGlq5bPDMM057yhUXfvZTf7l77+R73vdf//YfX7JJEgzMtaSpwDncOA2IgkDS9B1/+LJrnn3yLbft+853H7rjrvtvu3P9+ke2Y3wctZAaNbEWpA9zuODACCkdZJ5ylgSRZqSZqkJhhDdFSgCk1rcwlqWnnrJo97Z1lkPfpMRDPJilWaPeBfltq5q8lI1yWCu2CtNbljSVNBDDYIaFgBUbef2d33n75P6l9b4Pb7jjvuG9A7reScV9ruQyWq6gMIm4Xlox1GIM9/fowb4eLiYkGJ5MVOZEUiPtxPb11jZu3vlbb/2P++/c/KznX/G+P3/huWcscEf3wEPbP/25Gz9/7U93PbgOCFBTqCUqiHhqGskwEKBv2TVXX/L633r+e973luc//2lvf/t777/7ET1XseqD0gCEbeZCrVCAd/7NJ//1P4fuvmft5J7dsIxagCgIhhrMwmxAQXVTBx3iLNOjdGXpkJyH8lQYKEN4hAoUJFdO0WCjtYoGT4rV4t9+0Wknnbji7//u4VxDHTRLJkTMYv145C0v6mYXVakBNQpSy1bBWGGbjW1oaMvyrvt+ZozUddCn6h3LjqbDvtokiVIKSkcIuTpnY1mMkRz8cIwvh5UWI76Sptxo1h7euPPlv/mBrVum/uSdv/53f/zMMCRhSQ3/w8euf8+Hvhpv37T8rBPf/LaXX3bxWUuWLGj29BDpyYmxkeG996x55HvX3/7tr33321/78pOvuvL9H3zX7bd89rfe8J7P/9c3gjlswyFIUmTAYgVEm9Y9tOn+BPVA9UYkIszMxliAnGyQv6edulAHmW1QhQ6ltyIHsQsqBFB9dq3y9kBTsUIGRGATNQao9+S+OYs/+RfPGN7fedc//mBiYnTZol5v/HgW+ySf0V30yL20qguVV4AwLhlcTqJSA5tNo0vWjLXoozprWOYYAiguONGZmh+0oCN22cDQeXPnT6eST+rnytNUttOyxVzZJKiIwFoJo2D//onXveFvtz64+6/f++a/etszrGUR2rln4rVv/fT137hz1dnL/+TdL3vusy7rHeiZbCFJwBZxwnN75i9acfIZT3ryy1/x8vvvufPfP/6ZG39049Of+fqP/vPb/79P/3m9UfvUv306mAtL9XJDuwDCKiQKQ7aWjbfaHj6/u5wiebSuyCyUPX3wYrfrNaWbqv9CNpPlBva8CdwtCEFEKoCk9d45NHDR6Wec+u2PP+/+daNvf//PdXt9OrFl7vy5b3jd84m0SEXcrWDfzSCslzBoRWa9pA5TInJC78DW6akf7dnaq2vK9TNZgUmEhImZiDQ5pTbOZlMIiqAUqdhK0mq957wrrlq4ZDqxRARPYrD8BuUqDnaqZYzUot4I3vqOf735+3e+8W0v/cBfvThJTRjo3cNT17zm4zdfd9urf/drX/7Em6+8/NTYRkrMQIMHGtLfg8FeNGsCtq2W3T9FQ4uOe8XLnnfSKcuvu/72az//jQ56/uzP37h91+j9t98X1CNmJggxZ5tDsjjnA6+oQPIFTqoCpQKZvLtcLHEEvRWabarScz5WCpnLCjSuMlVDaJDbXahEbM/Qcuo568kXHf+1j1792W88/Md//8O63Ti9f6MwOb79bAqELs+QoCCOlOulpbJiVWCteL03AqRj+B9Of5qC+uy2B9upZYY1FuItR8gmYAVWcnSZHAttqLfnb8+57LUrztzftlqpAqR3GQZXdOUyzVqHh6ap6e9v/Nfnvvutz33z4mc99Z//7pXGMoEmJ+Pf+P3P33375ne+6xV//+cvMhbtjlk4pCGaGcZImsOp9ZpeVMPQACank337+eprXjBn3rK3vuWP3v/u9w7Mmf+Rj7xrw8Ztd9xylx6Ya7nao5BqSuED8919wcOmCx+e+CCpmlr8ems6kMRDf6WyP8ZVnzbp6Z9fm3fZc592ymfee/nXf7jpDX9xvUyu2b97jQJzh08/c+WdN30KFOWN9LIW1oosY3xKElPVR64wdtGs01CfdgIefqxRRM2AVo/tvWVkR8sYZpayp55J0WXEUTf3CmLBvFrjqkUrT+nr2x8zFaykLJ/Iuzm522AnDSWwLNay0sH4+MRzXvDmsZGJm2/4yPnnnZCkJgqDt//dtz/4N597/R887+Pv/400ZSIJtCo8kNLlxZ9qY7rFlmEs2rHs3BuLbu7YdPfvvemdcZJ+7vP/3ttTf8mLXz0dQ7QSX/YfvjVky0SJKN/14Tp2AVRdB3Xe9Qnh5Nh1ZSVjIknuu4SRaSypEg0X7hlY1DP/oqc9+fhP//3lD26c+LMPrab2w+MjGwECO8FRKrQs/Oa/1tRJsGEnT3fEkY45F6ydwTCSoT4+YWmgVPZwuze1IhMpP6l/wYUDC7rtXw7QcWJYoG0wGluVU9UyGao8q+gKJQ78tFbihPv6g89+/pt7N65/4x/99vnnnRDHaa0Wrr5n+8f+86fnPvmU97zjxRPT3NsAZexViIjS6t71kz+7e5SIkzh+zuXLli3qabXFWiiiBXNrw6OTZ55z3p/+2Vv+7A/e+td//d6vfu1Tb/jd1/zj331YD85ltlLmeTNaWl14xuFjX4/FODRI5xVKNk/mcPw8+5AoiAYWnX/JhSd//N2XdRL7rg/fOTGydXp0o9gYtpPJifjDh95aYGbZtItbHYmCnExBlb0MUopw0L5xGwY4fklopCLBQKApYwVQaganMb+eLl4XPV4i0oo0UXfRnk8wudzTKUo7iSXLYgyTCnbsGPncF75ZH+h/6+ufx5zFvn/8+PWdkV1//fE/afQ2ObWKVGVvB/Av1+786R3DNZ1u2TY83TLvesOZky0mokDDMuYO1feOTl3y5Gdd+vTn3vKjm77y1Z9c/dyX/vfnr929c0RFgbjRP6dtBlXu9Sn+t9L9F+CQyD7SjUwc/uBKdc4oW2hCpJRSSmmt1Pyl561asfRDf/qk/r7wv67duGbNhs7omjSZFpvkLENBt4gHINCKptpoxRLqDKDs3tiRHwCziEgUYGyK45SLjkyxkjzUig2lCZIYSYIkQRIjTSVNkSZiDaJAhUopqEBRoFSoMl0gy9JJuNW2rY5txdyKTbtjWx3b6phObCXnJ1srxkiScq0e3b767uHNm5/93CtPPWVFq22jKNiweeRb37/v/MtPvOzi06emuKeuKnJtBAC9dT13IBzq0wvn90Fp45ZeKCgFrQGhvkYYhsHrX/9bFNX++/OfT9G45prnI+4QZdtV8meloro2e7Yg8qgE4xmN04N6jtnQDqosuSlWLkKISGktbOfMXzkw78Q/+91zVy7t27a7/d2fbm2PrW9NDgu7ZFbNgsfkBu54XPm+7fJsqLqLXspJCBf4EepMOlIESpFl2bQzGZ9mCLseqTcvlzmrvqY+bnEtCMAM5bZtEG3fG+/elwLszS9JDmxABH09wdIFdSInvi7GsjHy45/8HGi9+JqLWWS6zb09+OFPH2zv2P1rf/xs6CAUI9BO6Yg86gvpgJlEabaiHBTHUii1B5pqtcC209PPPPOs80+/7847H1m/7oKLnvz/9f9XYiwplZO7qPTERNWBvgrFknBI8PmjtOzpYNGKsuo3I2UUDAXXX0a93mwOnnzNVSufd+VyAX58675dO3dMjm3NlKrLNbvVeWZvXWIhnZmTdstued4gJVd9ZpWax+UswNMtu83e/baYqiVFRRafz1Fg35jZtCsuhvu1opExs3VXbCxbmyuo59lGlvpARsaTHXs7lsVaSQ0L9PC+8TvuvDfsm3fB+WdOTFNiyFj87NaH0EMXnXdSnCAMyFpYK0GodKC0VkGglCKttdIKilymFWoa6A0G+vVgv67XtFIIA0SRRLXg8ssuQTJ19933RL2LVxx3AuKEIIAtnUcpi1JssEBlRa2IHG4CMqvnkIP4EQpERUCLch4JQREJQZRSJNw3uHzx4kVvfPnJACYmzc137RnftynpTEtGkShw1cqQNc22SryMXOUIrc83zFbDd+m+ECE1MjFtayGIiFm8gtinNkotovEp24q5HilrRWvsn0yJ3NSr+EuU4EneBpomps1gnxVBmrIOo1279+zavu+Ms05esGDR3lEroNEJXrtuy9CCnvkL5loLATopN+v6tjXj//39XVGoGvWQlH54y3SgJOmYeo2+d+PW9Zv2ddptkyZK4fdeffnSxYPtDoeBMowTTz4d1PvwwxuedLFdvuKkR+67jxAhP0rxhd7h6Zz4ojpHVJwe5jIeCvLhLarwEokIqNUbtd4lz37y0lXLegCs39zatGXX1NhOwFVfOjdqBlWEDgrcQsqp90xhoZvcT77WV6F5kCeNUg5luGVd3Xig5CThTOPXn8N233uKK6WoAhVjKcwQiDFCiixLqII9u/eis+/k4y7u2GB4f6dRD0KV7ts/PX+op6fRcLrpzNLfg+/etPML392wcF5TqYCIGvUAwmmaBoq275le+8jeNGnDdsaGx550xuLffNn5rY4QEVvMm78QjeaePTtH908NzlkMrcStyMiqRZVHlFxtkjwhYcp1KOiwkY7DhM9d9ezdLve5ighimz1Dc+fOfcEzlrsfbdrRGt8/HHemiTRg84DiSLCWSHsNk0rmlKnEuJ4buvdAzTg46iKxFoJpko/WiS8IVuUhoRihrZxUIaFfYcOXC1kA5fQthfbt2weMz5vTbMWYmErjVAIxJmmrWshMVpCaDHITG9d1u6YjEaOIko7KR6a4FumgPzKpiNXGJLVIkyrZg3OGmroWpaltd+Jm3yBFtbzOLodypCA++M8cdalgHRv2OXWrcBSgR2YzmlTUmH/WKQvPOHGQLSutdg3HrakxtqmbyRHSOVBWaPmQzBjUowLIJPIXKFaGl4s8lshj/nu1TI6M5cC8UCFAWWaZFb9VnYgRquD0Hvommei2QKxlyxwnBohq9WanI+OTiWqZRqCaPfXJdidOU2idGFhGJ8X+iWTH7klrhZmVDvp6aoECEekgMEZNdSjtwFqZmoSVsqTWGqESYSFFrXbCopQmm+Y0BeLSK1S2P1Xx3wNx7A5wo+mwhPHlINZCIFAURSrsPe+MOToga8RYmZxK2KY5S8UtKzD5wApXd351zUsWbrKrByv5rjgq9EKzXCDvLrGQgLt4Z8WuLBJ/3bD/Y5q5frdLWERKDocwswtDbEXrAECnPT0xlY6OdUA0t7936eKhW265b9/I+LwFjdSICI1PybOfvHJkrK2UgnCtHt6xZt/4ZFyrhVbopJXzTj2ud3KqnSQJxF52/qpWLFoTs0QRks44T7ebPf1xkibG5t1Clkyyx11PqkyJuYxJ5ZpZheLiod3ow9i34vtbuM2GHiPYXUOtI63VySv7nI1aK2lqCUQqIAKp7JEr22dMsyfQpTqfp7vlZ1WSb23zPEYmJpkT67ydt2V5IpWB/0IVv9zxVg6rlTuBitnG/P9zhpA6VmmccBiGQHvX7mFr7dR0R0S27o5WLll44/Dwxk1bFy9d2GpJFNLUtJx3+sLLzltoLIIAfQ286M3f+/nO0bm6OTbVfu3zT3zHb51ixXGUMDGFTsxaU5zY3pps3rSZTLp02XEsiDtxxu9ip3GukYkd+fsIyOuhH1wm7tDCCh0SR7CQ2CvHIfInU9UjLFnYcMcRaKpFSgWhIg0llLHWnbNnaD3ZarfbSbMnNIZLTU9vMYp0jS5JhlaWd7l4xVuKmC1rmwkHUrFnOKt1pMLm8ruvbhiFcgTd+3Lzt/k0CgviOOnrnwMa2LJtH3FrqmXE2un2/pNOPhk6uu6GOy+7/KLptmgFIpmYMlOtTBhzuqVacZwknU6MOJGpVswsnY5lUJyCGUqRFmFRvQ366a0PSNhYsHBZu5N0WlNiUqWV24BI8Jdm5DfG5+Pl0Mrh56MezjFrj18OEl8E5YCRsDArMc26diFfKerv1VGtVwcRUZgPbGUsaoTh8PD+3XtGwrAiPCiCKPQyy+qMUKU7B8qlZ50UsC97mSviewtfyhmXfHK9ZCaW472UDxjk8uci2TICgUi2Xg6lMVGSpHPmLeybv/SchStWrFw61NcXJUYJSBMZayljRWty/IhWyy5bOvBrL7zo48+7cNG8+XMGmrF2wD/68Y9+cv1PtdI9Pd18AhHpm6b23FPm/dZvnr9q1bKe3jhq1JUSY3V//4wZ1sO/8987t2w+48wz3/+X72g2Gm/b9tB9a1760leNb3/o2c+4eMPD9y0a7L36l97+T5+6RsdN2536+kN79v/f/vW3387X3vC7v37i7z5+x03Xr1i+4pQzz8X4Q8h69842bY55a/2wH2D7T93z5P90+hT+yP+Q0/xG+F+J+f7y70L+Q3Y6n9c8b+h+V5w/H5jP9n924fK7Kfx5n5g6c1/mL4v/K34q3v68i4c96K6+w11F5b1yQ8j58wL+eQ485W66h1v+2f/eO65z162/PjlSxfOH+yJYiU2Y2hOjv/89p/efMP173v/X17znN+Znp4aO2401Q2tG/v3j01MTm7d9vCmzbu27971yM7d2x7es210364nX3bh0qX9r3vVy9705j8aGuq1xlhj09Q++OCG66677p8/+XfrHtkH9a07v/74x787e8mS3v45J560YuXJq0469aSBgV5jjDHGWmuMcY+Z92vWmjRJU611o9FozBlq9jTmDPYsmj932aIlSxb29TcjrQNr5L577n1o597ly5atWrW83dZ7d488/MjujVu39fX1X3X1L/X0hMZYpZS11hgTx3Ecx7feevNFF1745X+7Zv7cc08+7ZQFCxa1x4bH9+9/x7ve1W6377rrrka9cdpppzUaTWPM6OjoxMTE4sWLO53O3r17h4aGvvrVr+7cufPyyy9fvXr1yMhIo9HYuHHjRRddNDIyctNNN/3qr17d6XTWrl17ySWXfOUrX3nKU57yy7/8y2vXrt21a9ezn/3sXbt2bd68+frrr3/hC1948cUX33zzzY973OP+5V/+5bzzzjv55JM3btw4NDT029/62fXXXz8yMvKRj3z01a9+9eMf//gLLrjgH//xH91nX3jhhc961rN+8pOfGGPuueeeV7/61du2bdu9e/eyZcuGhoZWrlx57rnnHjhwYHx8/IQTTnjggQeWL18+OTn5wAMPfPGLX1y4cOEJJ5zwta99bd++fd/61re+8IUvPP3pT3/DG95w3HHH3XjjjV/+8pdvuumm66+/fv78+eeff/727dsvueSSG2644T3vec+b3vSm884776c//enh/6644opTTjnl0ksv/fznP//hD3944cKFSin355vf/OYXv/jFK1euXLly5SmnnHL99dd/5StfeeihhxYtWrRx48be3l73yWeeeebKlStf+tKX3nDDDe9///uvu+66F77wheecc87NN9+8YsWK4eHhtWvXfv7zn1+1apW78C9/+cuXL1/uzqPZbE5MTExNTZ1wwgmPPPLIlVdeeffdd2/evPn5z3/+j370o+9973tXX331PffcMzo6+v3vf/9P//RPFyxYcOutt77iFa847bTT7rzzzuOOO+6iiy4aHR0955xznvnMZ7oL/4Y3vOGb3/zmm9/85gMHDnzuc5+7+uqrn/3sZ3/ta197wxve8IMf/OB///d/P/zhDz/96U+/66673vGOd1x55ZUnnnjiF7/4xf3797/jHe9YtWrV9ddff+utt77nPe95y1ve4q778573vLvvvvuDH/zgRRdd9M53vvPGG298wxvecPPNN5999tk/+clPTjzxxEsvvfTqq69+xSte8ZGPfOT222//6le/+trXvvYtb3nLa17zmvPOO+8HP/jBJz7xibe//e2rVq1yz5188snXXnvt4ODg5ZdfPjw8vH///gcffHDu3Llbt25dvXr1a1/7WnetTj/99He+853btm27+OKL//AP/3DlypXDw8Nbtmx50YtetHr16oceeuhNb3rTBRdcsHr16jvvvHPnzp2veMUrHnjggZe+9KWvetWr3vd3H/zB92+46uqrLr7okh//+MePPPLIa1/72i996Utf//rX/+AP/mD9+vXufhweHn7Oc57jvrnmmmuOP/74V77yle6mfd/73rdly5YvfOELr371qx988EF3h/zJn/zJK1/5Svedmzdv3rBhw1Oe8pS//du/PfXUU//4j//4vPPOO++887773e9+/etf/8hHPvIHf/AH3/rWt84666x77rnnve99r7vZ165de+utt7797W/fuHHjy172srPPPvuSSy657rrrli5d6q7hF7/4xTe+8Y1XXHHFGWec4R5zzjnnnNtuu+1d73rX+vXrzz///AcffPB973vf8uXLb7vttltvvfW5z32uO81Pf/rTixYtevrTn37qqae6T7nzzjt/9KMfXXvttW95y1vcTX7mmWe+613v+sY3vvGqV73quuuue8pTnvK5z33u2c9+9sc+9rEPf/jDb3zjG88999yvf/3rCxcu/Na3vrV+/foPf/jDl1566apVq9auXXvNNdfceuutN910k/vgZcuWnX322ZdccsnPfvaz0dHRiy666MMf/vCll17q/uWCCy6488473/GOdzzveZdfdtllL37xi//yL//yd37nd6699tpbbrnlhS984erVq5/whCd861vfuuuuu770pS81m83du3c/4QlP+M1f//VPfeqTX/va19x1//CHP/zVr37V3R1nn3326tWrf+3Xfu1rX/va1VdfPTAw8Pa3v33BggVf+MIX3I+cc845P/7xj1/zmte4O+p3f/d33ZX7whe+8IEPfMBd07PPPvv+++9ft27dRz7ykfe+971PetKT3M1x2223vfWtb33iE594ySWXrFq1yv35r//6r7///e8fGRl5wxve8JOf/OSWW2654YYbPvrRj77yla987nOfu/HhjTfccMOjZhy8N/z5+r9cK+hM/B58s24X5W2dY489F/U1oZ6y/7fW2rRtzrjo6b/xp//45t/6zdVr1/31X37g7jvvXL504c6d27/zve/fdNNNr3/96//mQx/ct3t4546d27dv//CHP/y7r3/d17/+9e9///tf+tKXZmdn3/72t8/Ozv7O7/zO6OjoL/3SL61Zs+bOO++cmZm55ZZbZmZmVq5c+aY3vck599u//dvXX3/9+Pj4xMTE1NTU7//+7wP4i7/4i9nZ2T/4gz/44Q9/+N3vfnd2dnbhwoXbt2//vd/7ve3bt3/nO9956KGHdu7c+alPfep1r3vdunXrzjvvvHvvvfdVr3rVM57xjJe85CU333yz+w7n3KOPPvqMZzzjbW972+/8zu/85V/+5bve9a5f+7Vfu+KKK6677rqZmZn/+q//+ru/+zvn3Ic+9KG/+qu/uuqqqz74wQ+6vzz77LOnpqae9KQnXXnllS95yUve/OY3f+tb3/r5z39+1113/f7v//673vUu9x0zMzPvfve7f+M3fsM591u/9Vs33HDDT37yk8cff/w3vvGNxx133E033fT4xz/eOffWt7519uzZn//853/wgx+443jCE57wtre9bWJi4tprr7311luPO+64a6+99k1vetO8efP++Z//+brrrjv33HNnZmbOPffcZzzjGb/xG78xOzvrjj+OY/f4b7rppjPPPPOxxx6bmZlZvnz59PT085///E984hNO490ZvfWtb/3sZz97zTXXfOYzn/ne9743MzNz5pln3nzzzW94wxve9KY3uRN4whOeMDs7+9a3vvVLX/rS61//+i984QvXX3+9u5C/8Ru/8Za3vOXv//7vnXMPPPDA7Oysu5bnnXfeRz/60a9+9avXXXfd7OysU7b9+ff86le/+ud//ufT09PXXXfd7Ozs+vXrnXNz586dmZl5whOe4J574okn3nnnnWefffaBAwfe8573zM7O3nvvve5HFi9ePDMzc+WVV774xS9+4hOfeMstt1x55ZXXX3/9zMzMG9/4xg984ANve9vbZmdn77jjDufcZZdd5p77y7/8y2efffaBAwfe+MY3vvvd756dnf3kJz/p/vPJJ588MzNz6aWXuu8899xz58+f//Wvf/0jH/nIpz71qc9+9rPOuU9/+tPuuTe84Q1ve9vb3vOe97zzne98y1vesnjx4q1bt77whS/8yEc+8vu///vuvk2S5Mwzz3zuc5974403vvvd73bOTUxMPOc5z5mdnb3vvvvcd/793//9t7/97c9+9rPPfvazz3/+86+44orrrrvuqquucp81Ozv7wAMPfPGLX1y4cOE555zjnLvgggte+9rXvu51r7v//vs//vGP//Ef//E3v/nNW2655Vd+5Ve+9a1vuecWFhbeeOON3/3ud93JXX311b/3e7/nnJubm3P37cUXX/xrv/Zrt9122/j4+PXXX/+yl73sd37nd9zzN9xww/T09Cc/+ck777zzgQce+Lu/+7vZ2dk///M/d+d3zz33fP/733/ssce+//3vf/CDH1y8ePE999zT19f3xS9+cWZm5vvf//4NN9zw8Y9/3Dk3OTl51lln7d2796677rr//vtnZmYefvjh3/iN33jXu971h3/4h7OzszMzM/PmzZudnXXOffazn120aJFzbu3atTfffPPs7Oz9999/+umnv/71r9+8efPs7Ozs7Oy111579tlnh2F42WWX/dIv/dLdd989Ozvr7oXf/d3fddfnTW960xOf+EQAf//3f+/u/82bN8/OzjrnduzYMTs765ybmJj4+Mc/7p7+6le/+ra3vc059+53v/v3fu/3nnjiie5p59wNN9zw7ne/2z03OTn5hS98YevWrc65P/mTP3H34BOf+ETn3De/+c3Z2dlLLrnEOefO5LGPfexPfvKT2dnZ2dlZ59y11147Ozv77ne/+9FHH/3KV74yOzt73333uX/+r//6r3/+53/+9V//9dnZ2XPOOefv//7vr7/++gcffPCv//qv3X37ute97l/+5V+cc4899pi7Z+I4/u///u/vfOc77tMeeeSR+++//w1veMOcOXPcN7zzne/ct2+f+4aJiYm//du/nZ2dfeMb3zg7O+s+ZXZ29jGPeYz763vuuWfXrl3Oua1bt7qfcs49+9nPfslLXvLa177WPfeud73rnHPOcc798z//8w033ODu90svvdR9/6WXXupOyDn34IMP/tu//ZtzbnZ29s/+7M+cC+r8+vGPf/y1r33tZz/7mXPuTW96k7tv77jjDufctddea4x55JFHnHPPfOYz//Zv/3Z2dvbb3/722972tvPPP9859/73v/9f/uVf3Od+/etfv+uuu9w3XHfddbfeeutznuNGJ5/61KdOT0/fcMMNzrlPfOITcRz/9V//9Qc+8IGLLrrIOXf33Xf/wR/8wRve8Aa3V73jHe/Yv3+/u73m5ub+9m//1jl30UUXuff/sz/7s9nZWXc0//iP//iNb3zjHe94x2233ea+5/LLL7/++utnZ2fdd7pL6J7ev3+/c+7qq692zr3oRS9yzm3btu22227bt2/fb/7mb1588cXu93/zN3/jnPv617/u3vOyyy772te+Njs7e+21177hDW/4l3/5l7vvvvsjH/mIu2nvv//+D33oQ865D37wg8655z73ue9///tvvPHG2dnZ5z//+c65D3/4w865Sy65ZHZ29p3vfOef/umfOudmZ2fde/7Wb/3Whg0b/uqv/uqd73znM57xDPftn/rUp/7u7/7OPee+0N3v7s46++yzP/nJT37ta197+tOfPjs7+5jHPMaxr2c+85lf/OIXL730UudcHMfXXXfdk570JPf9cRy7c3Z3l7v3PvKRj/zFX/zFn//5n+/Zs2d6enp6evpzn/ucO8fPf/7z7n6///77P/WpTz300EPOuV/+5V9+5Stf6ZzbsmXLxz/+8dWrV7vvf+ihh97whjf8yq/8yutecxWAt7/97QDe9a53veENb3j5y1/+y7/8y+47X/SiFz3pSU9629ve9vjHP/7FL37xs571rF/8xV983vOe5/4yjuP//M//dJ/79Kc/fd++fVdcccWf/dmfXXnllS984Quf/vSn/8Vf/IX7sV/91V91F/7KK698znOec+WVV15xxRXuJ51zL37xi//0T//UOTc9Pf3Lv/zLV155pft8d52uuuqqpz/96S996Uuf+cxnXnvttU9/+tP//u//3jl3+eWX/+qv/uqv/dqv3XHHHbt27fr0pz/9hS984Uc/+tHHP/7x97znPf/0T//knHvNa17z8Y9//OKLL964ceNHPvKRrVu3vv/979+6deuDDz74+te//tOf/vQll1xy8cUX33LLLf/7v//7gx/8wL1tkiSvetWrfud3fudZz3rWnj17/vRP//Shhx6ampr66le/+qpXvepd73rXq1/96pmZmV//9V//3Oc+9/3vf/95z3veFVdccdVVV/32b//2t7/97csvv/ziiy92V/q+++5z3+zu2I0bN7rv/8u//Evn3HXXXec+4iUvecnznpf14J73vOc973nP+8QnPuGu/H333feWt7zl2W94w2//zu8sXbr0Pe95j7vW7hK6m8n9y8zMjLPn888//w//8A8vuOCCr3zlK7Ozs9dcc825557rfuTGG2+cnZ115+Cu8O233z4zM+M+4/zzzx8aGnKPu+666970pjc9/vGPn52dfeMb3+hu/69//euPfexjX/WqVz35yU/+2Mc+9uIXv/hzn/uc+/t/82/+zW98+cvuu3ft2rV79+43vvGNzrnzzz/f3TnvfOc7n/KUp/z7v//77Oys++tHP/rRc+fOnZmZcd9z3333uWv+qle96iUveYm79d33O+d+6Zd+6Y477nj5y1/+xje+cfbs2Te96U0f/OAHf/zjH+/YsePRRx+dmZn5+Mc/ftttt83MzLgbf3Z29i/+4i9e9apXuc91zrl7bGZm5jd/8zd/53d+Z9euXc65Sy+99Pd///e3bdt2+eWXv/rVr37mM5/5mMc85u1vf7u7P77whS/84z/+45e//OXNmzfPzs66++2ee+5xzr3zne+cnZ197GMfe8EFF7gPfv/73/8rv/IrV1555c9+9rOf/exnL3rRi9xZzc7O3n///e94xzve9a53veENb5idnf31X/9159yvf+Yz7v676qqrnvGMZ1x++eXvfe97H/nRj8679NLXvvvdH/3oR1/60pe6+/Pyyy//vd/7vRNOOMH5v9/8zd90b/4bv/Ebr3vd666++uoXvOAFv/ALv/DLv/zLb3rTmz784Q8/61nP+vznP+9e++M//uM3vOEN7jP/5E/+5MUvfvFTnvKU17/+9c5h3Hrrra9+9au/8Y1vPPvZz37Ws5716U9/+nWve91rX/ta59zv//7v/+hHP7rjjjv+/M//3N32X/rSl9wN/cQnPvEFL3jBL//yL7s7/13vete111579dVXf/GLX3TX/Lzzznv84x//O7/zO6eeeqrz2k67brvtNufcm970phNPPPGcc865+uqrL7jgAvf8l7/85fe+97133333tddeu3Hjxm3btr3kJS/55je/ef7557tvO/vss51zd9xxx2/+5m++7GUvu/LKK5cuXfqf//mfP/7xjzdu3DgzM+PO/w/+4A/c3/zGb/yG+/65c+e6e2zHjh0vetGLXvzCFzrnPvShD7nb/r777puZmbn33nvd9+zbt++73/3u5z//+Wc961nz58//q7/6qze96U0ve9nLXvva17qvds695z3vcc65a/7lL3/5zDPPPOOMM66++uovf/nL//AP//DhD3/47//+7x/zmMe8733ve/7zn/+lL33poosuesc73uGcu/zyy7du3eqc+5u/+Zu9e/e6e/Ptb3+7c+573/ue+/6ZmZnZ2Vnn3L/927+98pWvnJmZeclLXnLbbbddd911L3zhCz/96U9fd911L3nJS1772tdOT0+/4x3vmJmZed3rXrd///6rrrqq0+m85S1veeihh+68886rr776i1/84nXXXXf88ce/6U1vuu6666644ooXvOAFDzzwwPnnn/8nf/InzrlnPvOZb3vb23bs2OE+/7bbbnvc4x73xje+8ckf+5hz7uqrr37729/+6le/+oorrnDPPf3pT7/00ktPPfXUN77xjc5ZPPjgg6997Wuf//znf+ITn3jPe95z/vnnO+ee/exnO+dc5392dvZ3f/d33Z9f+cpX/uAP/uDJT36yc+4Vr3jFxRdf7H583rx5zrmJiQnn3J49e9x/vvKVr3z605/+/Oc/3znn/uX22293zv3sZz9zzn3+85+/884733D40rMAAB43SURBVPe+91155ZXOOXe/uW979NFH3ed89atf/frXvz4zM/P+97//iiuu+J3f+Z1777333HPPHRsbe+1rX7ty5cqnP/3pf/qnf/rsZz973bp17u4599xz3/zmN3/mM59xn/v617/+8Y9//N/93d+5z3Kf4s7qjjvucM59/vOfd9fWOfev//qv7p8/+MEPfvazn3XOff/73/9P/+k/XX/99S5j4/788Ic//MxnPnPmzJlH/uM/3v72t7/qVa9asWLFxMREHMezL37xv//7v//Xf/3Xpz71qZe+9KUzMzPve9/73vrWt1577bUu+fW+973vfe9733e+852XvvSl7s78oz/6I5dbct987733Xnzxxeecc8611177/e9/f8+ePTMzM8985jPvuecel8W58847r7322qc97WnOOXfvfeELX3DOffazn3XPz8zM/Mu//MuNN9548803O+f+8R//0Tn3jW984+abb56ZmfnQhz7kPv2aa6654447bnnooc9+9rMu7/qGN7zhhBNOeNnLXvb2t7/96quv/sd//Mdf+qVf+oM/+APn3M033+ycu/zyy93H/vEf/7FzbmZm5tnPfvbb3vY29/+vf/3rX7/88svvuuuuv/iLv/jXf/3X//zP/3R32mte85rPfe5zN99882/8xm+4z3V52+9///vXX3+9u6k/8pGPrF692jl32223XXXVVW94wxvcf1599dWzs7Of/vSnn/70p//Jn/yJu7bf+c53fv3Xf31mZuZFL3rR4x//+L/8y7984hOf+M53vvMf/uEfLrnkkje84Q0XXnihc+6LX/yi+y+XX375ZZdd9t3vftc599rXvtb9yB133OFS8e7+d199//33u2u4e/fuz3/+88652dlZl72dnZ1119991H/9138559ynPPDAA694xSue85znOOeuu+4659zrX//6+fPnP+lJT3IX6+yzz379619/2223XXnllffcc8+v/dqv3XDDDf/8z//8lKc85WlPe9pv//Zv//CHPzz//PNnZ2df//rX/+Zv/qZz7rWvfW2r1XLPXXbZZQ8++KD78xvf+MaPfvQjt90+7nGPe+qXvuSc++EPf/ibv/mbH/vYx5xz7q54wQte8Na3vvXmm2++//77Z2dnb7zxxtnZ2Sc/+ckzMzOf//znnXPXXXfdG97whs9//vPz5s378z//c/ddV1xxxZ133vmc5zzny1/+snPuve99r7v5r7zyyksvvfTMM89077lt27bLL798z549n/vc55xz7m/c98zMzHzwgx9098E3vvGNt7zlLbOzs65Z8+EPf/gDH/jAe97znm984xuf+9znnHPXXHPNk5/8ZPdl7k93J7/whS+88MIL3Z/uBnjrW986Ozvrrs9FF13kLtbFF1/s7p+PfOQjZ5xxhvvz3HPPfc973vOmN73pmmuueclLXjI7O/vMZz5z7969Z5999m/91m+94AUveNvb3vbjH//4vPPO+8IXvuCe+9jHPvbpT3/6+uuvd/fszMyMu8F/8zd/0+18Lrv07Gc/e968ee4fX/ayl7lvc2+ydevWK664wuW0nXPufv7Wt771ve9970Mf+pA7kze96U0f/OAHf/3Xf9394/Of//xf/dVf3b9///Of/3zn3Ctf+cp3vetdzrlf/dVfvfLKK3fs2PHsZz979erVT3rSk371V3/16U9/+qc//el3v/vd7u1d2312dvbFL37xN77xja9+9auvf/3rn/vc587Ozl566aUf/OAH3/zmN7uP+vrXvz4zM/Pe9773i1/84pe+9CWXy/m1X/u1L3zhCzMzMy734K6ty6u9+tWvds7NzMxcddVVZ5xxhvsX95/uu//hH/7BOffAAw889thjT3/601/ykpe4G9xds+c+97nOuUsvvfSSSy5xzu3YscM94a6wu09d6vjGG2988Ytf/OlPf/oTn/iEu3U+8YlPuD/dT33+85+/8cYb9+zZ8653vcu1K2ZnZ13G+P3vf/+TnvSk97///e7fnn766Zdeeqm7D9yd/5GPfOQv//Ivzz33XHffuvv2/vvv//GPf/zRj37U3c/Oe8/Ozh44cMA9fsQ5d+21187Ozr7uda9zd7i7Z+I4/u///u+vf/3r7rnu58/OzrrW80te8pJbb731s5/97E9/+tNrr7328Y9//Be/+MUzzjjD/eMZZ5zx1re+9frrr3cX64UvfKG7m9z3PPDAA69+9avdv/z4xz92N+0FF1zg/mXt2rXuuW9961u//du/PTs76+7217/+9c95znOe8IQnuH93X/3qV7/a3QTu012+46abbnK3yOc+97mHPvzh2dnZ8fHxX/7lX3Y310Me85jPfOYzt95663XXXef+dP/57W9/2334n/zJnzz+8Y+fnZ11D5999tlPfepTZ2ZmPvShD7kv+9jHPnb77bd/6lOfcs697W1vc/e5y1C+8IUvdH+5fv16d8W/9KUvzZ071zk3Njb2spe9zDk3MzPzne9858tf/rK7wG9961vdd37jG99wzv3Jn/zJb//2bzvnbr/99kcffXTz5s2PPfbYm970Jufc1772tcsvv/yyy5wL6/z6q7/6qze96U3/+q//evXVV7s/L7nkkje96U0PfehDs7Ozs7Ozs7OzZ5999p//+Z+/6lWvuv322909duDAgYc++lHn3Ete8hJ3d73jHe943ete55x7zGMe8453vONd73qXu7P+4A/+4Iorrvj4xz/+pje96XnPe5778Z07dz75yU9+9rOfPTs7+9rXvnbr1q1Pe9rT3vzmN3/1q1998pOf/LjHPe7222+/6qqrXvCCF8zOzv7kJz957Wtf67L17l9uu+22Cy+88PWvf71z7vnPf/4HPvCBG2+88dnPfraz1Ze+9KXf/OY3X//61z/72c9+yUte4s75jjvuePOb33zNNde87nWvO+ecc97//vd/+ctfvsI599znPvf8889/05ve9KlPfeoDH/jA3XfffeGFF87Ozr7tbW/71re+9da3vtU5d/nllz/vec+75557/v3f/93l5X7v937P5c3f8Y53OOfeuXZtb2+vc27p0qUzMzPPfe5z//3f/9394uGHH96yZctll112xRVX3HHHHfv27Xv84x9//PHHu+fXrl37l3/5l7/5m7/prqG7sT/4wQ/ecMMN7r9ccsklJ5988re//W3n3CWXXPKMZzzjuuuu27Rp08c+9rFrrrnmiU98onPu0UcfnZ2dvfzyy//jP/7D3a2vec1rZmdnZ2dnH/e4xz3mMY951ate5ZzbuHHjxz72sa9//evu+9///vefe+65M87fPvzhD7vnbrvtNufcm9/85re//e3f+9733N/PzMzceeedMzMz119//UMPPfTwww+/8Y1vdM5t27Ztdnb20ksvdX/55je/+aKLLvq1X/u1s88++w/+4A9e9rKXfe5zn3vDG97grt9jHvOYD33oQ865G2+80X3j1q1bP/7xj7vvvPbaa1/5ylfeeuutjz766Bve8Abn3Cc/+UmXM73ttts+9rGPfeQjH3nve9/r/tJ9+zXXXONy+e65++67z/3v9PT0N7/5zT/4gz/42te+9tjHPvYLX/iCc+4Zz3iGu6433XSTy2V/4xvf+M///E/n3Ic+9CH3DWefffa73vWuW2655ZWvfOWf/dmfvexlL3N/f/vttzvn3vSmN1199dUveclL3F++8pWv/OY3v/nmN7/Z5f7+9m//9tZbb/2v//ovd8tce+21Z5xxxre+9S2Xf/r85z//5Cc/+bnPfW53d/eM82vf+973vv71r7//+79/8MEH161b55xbt27dF7/4xdWrVzvnTj31VOdcHMfvfe97TzjhhN///d931/baa699wxve8L3vfc/de66d8tGPftQ553J873//+ycnJ9/73ve6f/zSl77knLv99tu3bdv2tKc97f/8n//j7tLzzjvvDW94w1Oe8pRLL73UOfcv//Ivzjnn3Ozs7N///d8/7nGPe+973+su88UXX/zkJz/5hhtuuPjii3/0ox89/vGPd/fsU5/61He9612zs7NPfepTL7roIvfdL3jBC57xjGe4i+U+441vfONVV131hje84WlPe9qBAwc++tGPnn322c652dnZG2644T3veY+7v93X3nLLLffff/+TnvSkJzzhCY973OM++tGPfuELX3jHO97h7t6Pf/zj7q++8pWv3HfffW94wxve9a53veENb3Cfc9lllznn3v/+9zvnXvzCF7rv2bBhw+Me97hvfeMbf/AHf/Dwhz987bXXvv/977/ppps++9nPuj+3b9/+ute9zjnn3v/P/uzP3J28ffv2s88+e9WqVc65yy+/fGRk5F/+5V/e/e53O+cuvPDC22677Q//8A/dT73yla/8/d//fZeb/vSnP/3d737XOffxj3987ty5z3zmM939duGFF7o7553vfOdXvvIV59yTnvSk173ude6+feyxx1796le//vWvd9fnpptu+ou/+Av3/c973vPc97/oRS/atWvXM57xjI9+9KPXXXeduz/POeecD33oQ86566677t5773X383ve854vf/nLH/jAB556zTXOuXvuucc5NzMz85jHPOZ73/ue+/srr7zy137t1z7ykY/MzMzceeed7h+feOIJ/+///b9/+Zd/cd9z5513XnvttVdddZW709z7v+hFL7riiiucc4997GPdc+6av+QlL3Gff/nll7/97W9/zGMe477861//unPutttu+8hHPuIu4Qtf+EL37V/96le/853vuP+89NJLL730Upe5ds79xV/8xZ/92Z+5q3X11Ve/+tWvPvfcc51zr3nNa7761a++9KUvdc65+/95z3vec57znBe84AVPetKTrrnmmp/85Cfvfe97n/zkJ7t78glPeIL7v3e9613u+2dmZr7yla9ce+21L3/5y3/605++4hWv+PznP++ce/zjH++c2759u7v411133etf//rPfe5z3/nOdx7zmMc8+clPfv3rX+8+z+Wcn/KUp9xzzz3OuRe/+MXf+973nnjFFc65f/7nf3bO3XTTTe4fzzjjjBtvvNFd5y984QsveclLfv/3f9859+d//ucPfehD7/iDP7jxxhvf//73u/vknHPOecMb3vCc5zzn4x//+Gc+85l3vOMdj3/842+++ea3vvWtDz744J/92Z+94hWv+NjHPva4xz3OuZDPX/19+eWX33jjje7Oet7znvd7v/d7p556qrsnv/GNb1x44YXf/e53L730Uvefd95559TU1GMe85jPfOYzN9xww9VXX33jjTe6T3/44Ycfe+wx9/7vfve73/nOd/7mb/6mu8BnnHGG++d9+/Z94hOfuO666970pje5a/X0pz/9m9/8pnPu8Y9//G233eauf39/v/uSyy+/fN26dW94wxve9a533XzzzbOzsy9/+cuf8IQnuHvp1FNPfc5znnPbbbddffXV7l82b9783ve+133n0572NOec+wLn3M9+9jPn3Ete8pKLLrrIZT+dczMzM1u3bn384x//+te//mUve5lz7tprr/3IRz7yuc99zjl39tlnu1z27Oysy2h/+ctf9p+ybds259zrX/96l4e88sor3/Wud73tbW9z9/MZZ5zx1Kc+1Tn3ghe84E1vetNzn/vcX/u1X5udnZ2ZmXH38x133PErv/Irs7OzLn934oknXnzxxW9961vdz/v0p7vvzznn7r9/+7d/u/baa6enp/fv3++u+65du1avXu2u8Nve9jZ3w55//vmzs7POuc9+9rPOuff/3//73e9+d2Zm5pZbbnnBC17wnve85+abb3b33uMe97jf+q3f+qd/+qd777333e9+t7v/H/OYx/zJn/zJK1/5Sufe4N8vf/nL3Z/f/va3Z2ZmnvGMZ5xzzjnXPOYx7g3cV//85z93P+mcO/7445/3vOe5P//kT/7EZcSdc29/+9udc+973/vcP7r89vOe97yvfe1rMzMzs7Oz//AP/3DDDTdcfvnls7Ozzrm9e/e6P6+99toPfehDzrn3ve99V1xxxcc+9jGX7/7Lv/xL59zrX//6+fPnu2+4+OKLX/ziF8/MzLjc7p133uk+eGZmZnZ29pJLLnHOffGLX7z88std3t59/5/+6Z/ecMMN7r9ccsklLsvs/nE2X9/85jddvvo973mPu5Z/8Rd/8c53vtNdQ+fcBz/4wY997GPu01/84hc/8YlPdPfjxRdfPDMz477gZS972T/90z+5+/+HP/zhJz/5SXf2n//852dmZty98eEPf9i54N796f49e/a4b7j44ot/4zd+w+W4//RP/9Q59/Wvf/1rX/uae8/Z2dmPfvSjDz/8sHNu9erVzrmbb77ZOffYxz724x//uHPOXW3333feeedrX/ta59y11177hCc84eabb/6nf/on910uR+q+6z/+4z8uuOAC59zll1/u7q4/+ZM/cVn4d73rXVNTU6Ojo+6b3X9+//vf/9a3vvXRj37UOffyl7/8Gc94hrvPX/ayl/3qr/7q2972NrffPfWpT3W54Te96U0f/OAHf/VXf9Xl/F3++J3vfOcHPvABd8N+4hOfePrTn/7d737XObfgMY9xzn3pS19yzl1++eWf/OQnP/7xj//xH/+x+/Ptb3+7ux9vv/129/+f+9znXOY9TdPHPOYxr3nNa/7zP//z5ptvdtfrvPPOe+K11zrnLr/8cpcRdvfGVVdd9ZznPMd9l/tzdnb2mc98prvfP/e5z83Ozr773e92/37nnXdedtll7s8Xv/jFl1xyyXnnnfeGN7zhBS94gXPu61//+utf//oLL7zQOffSl77UOfeNb3zjf/7nf554xRXu89/73vf+9//+749//ONLLrnk1ltvfe973/tLv/RL7p6fmZn5whe+cNVVV83OzrrH3E0yOzv73ve+9znPeY5z7uKLL77uuuvct732ta+94IILZmdnL730UpeHfsxjHnP//fe7L3Z/fvCDH3z3u9/tnPu3f/u32dnZ3/3d3/3CF77gnPvwhz/snu695hrn3Ic+9CGXvX/Zy17mnDvvvvucj85rr712//797vr84z/+4z/8wz/80z/902tf+9qf//zn//7v/+5u/4suusjdwM65M8880zn3vve9z9097nvOPffca665xjn3jne8wzn3qle9yu0wLvv5l3/5l7/0S7/k7r2ZmRl34/35n/+5c+6SSy6ZnZ298cYbZ2dn3/rWt7q//MAHPsC9vb3OuZ/+9KfuT3efnnzyyc65z3zmMy5f7O7wK6644h/+4R+cc3/zN3/jnHva0572ta997fzzz3f53Fe84hXuC90Ne911191+++2f/OQnn/jEJ87Ozn7hC19wzn3jG99wzv3kJz9xzt1+++233Xab+/5rrrnG5c2uuOKK5z73ue52ds5961vfuvrqq53T+c///M+ZmZkXvOAFb3jDG9x/utvx137t11xW333+ySef/O53v9s5d9ZZZ7kr98QnPtHd96tXr3b+zznn/vnkk092d8W73vWua6+99i1veYtLFrz4xS/+t3/7t9nZ2de85jXuuW9961uvec1rPv/5z//mb/6mc+7CCy98xSte8drXvtY5d/bZZz/mMY9x1+r5z3++c+6nP/3p1z7wAefc4x//+He9613u+2dmZr74xS9eeeWV7vt/+Zd/+Z577nnHO97x0pe+9Oabb37Sk5501113/b//9/8uvPDCr3/96865j33sY+4L/+//+/+f+9zn3L1x8803X3/99e4m+exnP+v+8jWvec373vc+59w111zz5Cc/+bGPfeyf/MmfuDt/ZmbmwQcfdO953333uTvzBS94wW/+5m+6T3d3vruG7s58+ctf/trXvta95+zs7Fvf+laXv7/33nsffPDBf/7nf3b3j/sKd8O+4Q1v+NjHPvbGN77x2c9+9sc//vHLLrvsZS972T/+4z8+5jGP+cxnPuP+8XWve91nP/vZL33pS6997WtnZ2ef//zn/+u//utnP/vZRz3qUe6f3/zmN7s7x/3L17/+defcy172Mvf8u971rle/+tXOOZfv+PznP+9e++xnP+t2r3f//u875x5++GF317q81e/93u9NT0+/9KUv/cY3vuE+y935n//8511u60UvelEcx9dcc4177hOf+IT7Tvf5v/Vbv/Xa177W5ZPcqP+d73znxRdf/LznPc/9u9tz77zzznvvvfeqq65y37l169b3vve9Dz/8sHNu3bp1L3vZy2ZmZv74j//4v//7v+fm5txPvvOd77ziiivcD/zmb/7mVVdd9da3vtU5953vfOf73/++u8nuu+8+9w3XX3/9+9///uc973nu//7qr/7qgQceuO2229y9cdttt/33f//31772tZmZGSf+3nzzzc65t7zlLe6+uvfee931dc596EMfcs65P921+uhHP+p2jje/+c1vetOb3vSmN7l//Jd/+Rf39+7+dM695CUvufDCC92fe/fuve6669znfuMb3/jEJz7x+c9//h3veMcZZ5zh7j33X5xz3//+951zr3nNa37xF3/RPf2Vr3zFOfeGN7zhmmuucc69+MUvvvjii5/2tKe5q+p+xN0S7s/nPve5/+/3fs+l9Z1zb3vb25xzn/rUp5xzn/nMZ9yd/LznPc997v/7f//P3U3PeMYzvv71rzvnbrzxxvPOO+/1r3/9+eef7+7b2dnZO+644znPeY67gV3m/aMf/eiLXvSi2dnZ888/3+W1Zmdnv/SlL73hDW/4xCc+4e6Qd77znS94wQue/vSnO+d+8pOfuM/9xCc+8ZGPfORFL3qRu99cbuu1r33tpZde+qxnPct9/2233ea+7aqrrnrFK17hnPv5z3/+3//935/4xCfcf//c5z7n8u/Oud/6rd9yzn35y192zn31q1/dsWPHm9/85pe//OUup3rDDTfMzs4++9nPdu9/0003nXzyybOzs3/4h3/onHvJS17yxCc+0d1j7373u923fe9733POXXXVVe7/vv/977v/cvvtt7t794tf/KJzzmWfn/rUp77mNa9x33DVVVc5566++mrnnLvPPv7xj8/Ozro77Qtf+IL7e+eiu+x4v/GNb7h/dPfj4x73OJdfct/z0pe+1N3q7nq7T3n2s5/9rW996+KLL3b/8g//8A9vfetbv/e97znnPvzhD7v/85SnPMVlW11G+yUvecnb3va23/u933PPuWvn/uUFL3jBM57xDPfnpZde+pSnPOUb3/jGK1/5Svf9b33rW9///vf/8R//sbu87t+d/3POuT+vu+4659znPvc5l/981rOe9aEPfch9yT/+4z+6177whS/MzMxceOGFzjn30b/7u7/rHnb59fe9730PfOAD7qZ17+B2Efff3Z9Pf/rTXWbfOffo//6v+/5f//VfX7BggXPuO9/5jvuuubm5//f//p/zzj/5yU8++clP7t+//w1veIP782/+5m/cnffYxz72Oc95zuzsrPufyy67zL32+Mc//s/+7M+cc2eccYZz7hOf+IS7n939cM0117h/cW49juPrrrvOeX537731rW9118p9p7ubLr/88re//e3vf//7H3zwQXct3Z/ujrn44ovdc4973OP+9m//1l2rN77xjffff/8j//zP7kL+x3/8x/z58/9/08l2eJ7q4M4AAAAASUVORK5CYII=">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MBBS Attendance Tracker — Phase I (2026 Batch)</title>
+<meta name="description" content="Track lecture, practical, dissection hall and FAP attendance for Phase I MBBS (2026 Batch) with Monthly Attendance Lock, Exam Mode & Bunk Simulators.">
+<meta name="theme-color" content="#2f4bd8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Attendance">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232f4bd8'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%F0%9F%A9%BA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf0f6;--card:#fff;--ink:#12203a;--mut:#5d6b82;--line:#d9e1ec;--acc:#2f4bd8;--ok:#0f8a5f;--warn:#b7791f;--bad:#c2362f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="oled"]){--bg:#0d1424;--card:#152038;--ink:#e6ecf7;--mut:#93a1bb;--line:#24314d;--acc:#8ea2ff;--ok:#3ecf95;--warn:#e8b04b;--bad:#ff7d75}}
+:root[data-theme="dark"]{--bg:#0d1424;--card:#152038;--ink:#e6ecf7;--mut:#93a1bb;--line:#24314d;--acc:#8ea2ff;--ok:#3ecf95;--warn:#e8b04b;--bad:#ff7d75}
+:root[data-theme="oled"]{--bg:#000000;--card:#050505;--ink:#f2f5fb;--mut:#9aa8bb;--line:#252525;--acc:#8ea2ff;--ok:#3ecf95;--warn:#e8b04b;--bad:#ff7d75}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,-apple-system,sans-serif;padding:16px 16px 120px;max-width:560px;line-height:1.35}
+h1{font-size:30px;font-weight:800;margin:4px 0 2px;letter-spacing:-.02em}
+h2{font-size:18px;font-weight:800;margin:22px 0 2px}
+h3{font-size:17px;font-weight:600;margin:2px 0}
+small,.m{color:var(--mut);font-size:13px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 6px}
+.nav .dt{flex:1;text-align:center}
+.ic{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;font-family:inherit}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:10px 0}
+.slot{border-left:6px solid var(--c)}
+.slot.locked-slot{opacity:.58;filter:grayscale(.45)}
+.tm{font-size:13px;color:var(--mut);font-weight:600}
+.acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.acts button,.seg button,.grid button,.btn{padding:10px 0;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-family:inherit;font-weight:600;font-size:14px}
+.acts .p.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.acts .a.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.acts .c.on{background:var(--mut);border-color:var(--mut);color:var(--card)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.tile b{display:block;font-size:18px;font-weight:800}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pc{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.bar{height:9px;background:var(--line);border-radius:6px;position:relative;overflow:hidden;margin:10px 0 8px}
+.bar i{display:block;height:100%;background:var(--c);border-radius:6px}
+.bar b{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid currentColor}
+.safe{color:var(--ok)}.edge{color:var(--warn)}.low{color:var(--bad)}.new{color:var(--mut)}
+.msg{font-size:14px}
+.ring{display:flex;align-items:center;gap:18px;margin:14px 0 6px}
+.ring svg{flex:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tools .btn{flex:1 1 calc(50% - 4px)}
+.btn{flex:1;padding:10px 8px}
+.seg{display:flex;gap:6px}.seg button{flex:1}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.seg .on,.grid .on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.main{width:100%;background:var(--acc);border-color:var(--acc);color:var(--bg);padding:14px;font-size:16px;margin-top:12px}
+.main:disabled{opacity:.4}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:6px}
+label{display:block;font-weight:600;font-size:14px;margin-top:12px}
+input[type=text],input[type=tel],select{width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:16px}
+.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.set:last-child{border:0}
+.set input[type=number],input[type=date]{width:84px;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px}
+input[type=date]{width:auto;margin-top:6px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}
+nav[hidden]{display:none}
+nav button{flex:1;max-width:180px;padding:10px 0;border:0;border-radius:12px;background:transparent;color:var(--mut);font-family:inherit;font-weight:600;font-size:14px}
+nav button.on{background:var(--acc);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* Attendance Sarthi Visual Polish */
+:root{--bg:#f3f6fc;--card:#fff;--ink:#17243b;--mut:#66758d;--line:#e0e7f1;--acc:#385be8;--ok:#07875b;--warn:#a96b12;--bad:#c43c45;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]):not([data-theme="oled"]){--bg:#080e1b;--card:#111b2d;--ink:#edf2fc;--mut:#9aa9c1;--line:#263651;--acc:#91a7ff;--ok:#43d6a0;--warn:#f0bd5a;--bad:#ff7e83;color-scheme:dark}}
+:root[data-theme="light"]{--bg:#f3f6fc;--card:#fff;--ink:#17243b;--mut:#66758d;--line:#e0e7f1;--acc:#385be8;--ok:#07875b;--warn:#a96b12;--bad:#c43c45;color-scheme:light}
+:root[data-theme="dark"]{--bg:#080e1b;--card:#111b2d;--ink:#edf2fc;--mut:#9aa9c1;--line:#263651;--acc:#91a7ff;--ok:#43d6a0;--warn:#f0bd5a;--bad:#ff7e83;color-scheme:dark}
+:root[data-theme="oled"]{--bg:#000;--card:#080808;--ink:#f5f7fc;--mut:#9ca9bc;--line:#242424;--acc:#91a7ff;--ok:#43d6a0;--warn:#f0bd5a;--bad:#ff7e83;color-scheme:dark}
+html{min-height:100%;background:var(--bg)}
+body{max-width:720px;padding:24px 20px calc(130px + env(safe-area-inset-bottom,0px));font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.012em;background:radial-gradient(ellipse at 50% -18%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 46%),var(--bg);}
+#v{min-height:75vh}
+h1{font-size:clamp(29px,6vw,38px);line-height:1.08;letter-spacing:-.055em;margin:0 0 7px;font-weight:850}
+h2{font-size:18px;letter-spacing:-.025em;margin:27px 0 5px}
+h3{font-size:17px;letter-spacing:-.025em;font-weight:750}
+small,.m{font-size:13px;line-height:1.5;color:var(--mut)}
+.card{background:linear-gradient(145deg,color-mix(in srgb,var(--card) 96%,white 4%),var(--card));border:1px solid var(--line);border-radius:22px;padding:18px;margin:13px 0;box-shadow:0 8px 28px #00000012}
+.slot{border-left:3px solid var(--c);padding-left:17px}
+.tm{text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:800;margin-bottom:7px}
+.nav{margin:23px 0 14px;gap:12px}
+.ic{width:46px;height:46px;border-radius:16px;background:var(--card);border-color:var(--line);font-size:25px;transition:transform .15s,background .15s}
+.ic:active,button:active{transform:scale(.97)}
+.nav .dt b{letter-spacing:-.03em}
+input[type=date],input[type=text],input[type=tel],select,.set input[type=number]{background:color-mix(in srgb,var(--bg) 80%,var(--card));border:1px solid var(--line);border-radius:13px;color:var(--ink);min-height:42px}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0 18px}
+.tile{padding:13px 15px;border-radius:17px;background:var(--card);border:1px solid var(--line)}
+.tile small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:750}
+.tile b{font-size:23px;letter-spacing:-.04em;margin-top:3px}
+.acts{gap:7px;margin-top:15px}
+.acts button,.seg button,.grid button,.btn{min-height:43px;border-radius:13px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 60%,var(--card));font-size:13px;font-weight:750;transition:background .15s,border-color .15s,transform .15s}
+.acts .p.on{background:var(--ok);border-color:var(--ok);color:#04180f}
+.acts .a.on{background:var(--bad);border-color:var(--bad);color:#230609}
+.acts .c.on{background:var(--mut);border-color:var(--mut);color:#111}
+.tools{gap:8px;margin:14px 0}
+.tools .btn{flex:1 1 calc(50% - 4px);padding:11px 10px}
+.btn.main,.main{background:var(--acc);border-color:var(--acc);color:#071022;font-weight:850;min-height:49px;border-radius:15px;box-shadow:0 8px 22px color-mix(in srgb,var(--acc) 20%,transparent)}
+.btn:disabled{opacity:.4}
+.seg{padding:4px;border:1px solid var(--line);background:var(--bg);border-radius:15px}
+.seg button{border:0;background:transparent}
+.seg .on,.grid .on{background:var(--acc);border-color:var(--acc);color:#071022}
+.grid{gap:7px}
+.grid button{border-radius:12px}
+.bar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--line) 75%,var(--bg));margin:13px 0 10px}
+.bar i{border-radius:99px}
+.pc{font-size:27px;letter-spacing:-.05em}
+.chip{padding:4px 9px;font-size:10px;letter-spacing:.04em;text-transform:uppercase;border-radius:8px}
+.ring{gap:20px;padding:20px}
+.ring svg{width:128px;height:128px}
+.set{padding:14px 0}
+label{font-size:13px;letter-spacing:.01em}
+.err{font-size:13px}
+nav{left:50%;right:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(96%,520px);padding:7px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px #0005;backdrop-filter:blur(18px);gap:4px}
+nav button{max-width:none;min-height:45px;border-radius:14px;font-size:12px}
+nav button:before{display:block;font-size:15px;line-height:1.1;margin-bottom:3px}
+nav button[data-v="today"]:before{content:"◷"}
+nav button[data-v="over"]:before{content:"▥"}
+nav button[data-v="bunk"]:before{content:"🎲"}
+nav button[data-v="set"]:before{content:"⚙"}
+nav button.on{background:var(--acc);color:#071022}
+.app-footer{text-align:center;margin-top:32px;padding:12px 0 8px;font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.02em}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media(min-width:600px){body{padding-top:34px}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.card{padding:20px 22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="v"></main>
+<footer class="app-footer">Made with 💖 for Juniors of ASIMSR by Abhinav</footer>
+<nav hidden><button data-v="today" onclick="sv('today')">Today</button><button data-v="over" onclick="sv('over')">Overview</button><button data-v="bunk" onclick="sv('bunk')">Bunk Simulators</button><button data-v="set" onclick="sv('set')">Settings</button></nav>
+<script>
+// Phase I (MBBS 2026 Batch) Academic Dates (Ref. No. ASIMSR & AH/Dean/UG26/2026/161)
+const START=new Date(2026,9,19);           // 19 Oct 2026 (w.e.f. 19th October 2026)
+const END=new Date(2027,8,30);             // 30 Sep 2027
+const WEEK27_END=new Date(2027,3,25);      // End of 27 weeks from 19 Oct 2026 (26 Apr 2027 onward = after 27 weeks)
+const INT_I_START=new Date(2027,1,15);     // Editable Internal I reference
+const INT_II_START=new Date(2027,5,14);    // Editable Internal II reference
+
+const SC={
+ 'Anatomy':'#2f6fe0',
+ 'Physiology':'#0f8a5f',
+ 'Biochemistry':'#c2562f',
+ 'Community Medicine':'#e08a1e',
+ 'AETCOM / ECE':'#7c5cd6',
+ 'FAP':'#5d6b82'
+};
+
+// Practical Lab Batches (Roll Number-wise division for Practical Labs only)
+const BATCHES=['A','B','C'];
+const BATCH_ROLLS={
+ 'A':'Roll No. 1 to 83',
+ 'B':'Roll No. 84 to 166',
+ 'C':'Roll No. 167 to 250'
+};
+
+const def=()=>({
+ name:'',cb:'',done:false,tT:75,tP:80,theme:'auto',rec:{},
+ monthlyLocks:{}, // { 'YYYY-MM': { locked: true, entries: { 'Subject|ty': { p: X, tot: Y } } } }
+ monthDraftYm:'',monthDraftKey:'',monthDraftP:'',monthDraftTot:'',
+ examModeEnabled:false,prepDaysI:3,prepDaysII:3,
+ bunkSub:'',bunkCount:1,
+ routineSkipTime:'morn',routineSkipDays:[6]
+});
+
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const DATA_SCHEMA_VERSION=2;
+const profileKey=p=>'mbbs1-26-u-'+p, safetyKey=p=>'mbbs1-26-safe-'+p;
+
+function makeSafetyCopy(p){
+ if(!p)return false;
+ try{
+  const raw=localStorage.getItem(profileKey(p));
+  if(!raw)return false;
+  localStorage.setItem(safetyKey(p),JSON.stringify({app:'attendance-sarthi-p1-26-safety',schemaVersion:DATA_SCHEMA_VERSION,savedAt:new Date().toISOString(),raw}));
+  return true;
+ }catch(e){return false}
+}
+
+let U=null,P='',view='today',armed=false;
+const save=()=>{if(U&&P){makeSafetyCopy(P);LS(profileKey(P),U)}};
+{const p=LS('mbbs1-26-cur');if(p){const u=LS(profileKey(p));if(u){U=Object.assign(def(),u);P=p}}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const ymOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
+const clamp=d=>d<START?new Date(START):d>END?new Date(END):d;
+const t0=new Date(),TOD=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());let cur=clamp(TOD);
+const $=s=>document.querySelector(s);
+const fd=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit'});
+const fYm=ym=>{const[y,m]=ym.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'})};
+
+function isExamPrepDay(d){
+ if(!U||!U.examModeEnabled)return false;
+ const checkPrep=(startDate,days)=>{
+  if(!days||days<=0)return false;
+  const end=new Date(startDate);
+  end.setDate(end.getDate()-1);
+  const start=new Date(end);
+  start.setDate(start.getDate()-(days-1));
+  return d>=start&&d<=end;
+ };
+ return checkPrep(INT_I_START,U.prepDaysI)||checkPrep(INT_II_START,U.prepDaysII);
+}
+
+// Completed months strictly prior to current calendar month
+function getPastMonths(){
+ const list=[];
+ const curYm=ymOf(TOD);
+ const cursor=new Date(START.getFullYear(),START.getMonth(),1);
+ const endCap=new Date(END.getFullYear(),END.getMonth(),1);
+ while(cursor<=endCap){
+  const ym=ymOf(cursor);
+  if(ym<curYm)list.push(ym);
+  cursor.setMonth(cursor.getMonth()+1);
+ }
+ return list;
+}
+
+function isMonthLocked(dOrYm){
+ if(!U||!U.monthlyLocks)return false;
+ const ym=typeof dOrYm==='string'?dOrYm:ymOf(dOrYm);
+ return !!(U.monthlyLocks[ym]&&U.monthlyLocks[ym].locked);
+}
+
+function theme(){
+ const t=U?U.theme:'auto';
+ if(t==='auto'){
+  document.documentElement.removeAttribute('data-theme');
+ }else{
+  document.documentElement.dataset.theme=t;
+ }
+ const meta=document.querySelector('meta[name="theme-color"]');
+ if(meta)meta.content=t==='oled'?'#000000':t==='dark'?'#0d1424':t==='light'?'#eaf0f6':'#2f4bd8';
+}
+
+// Practical Lab Rotation Helper (Mon, Tue, Wed)
+// Monday: B -> Haematology Lab (Physiology), C -> Clinical Lab (Physiology), A -> Biochemistry Lab
+// Tuesday: C -> Haematology Lab (Physiology), A -> Clinical Lab (Physiology), B -> Biochemistry Lab
+// Wednesday: A -> Haematology Lab (Physiology), B -> Clinical Lab (Physiology), C -> Biochemistry Lab
+function practicalLabFor(w,batch){
+ const b=BATCHES.includes(batch)?batch:'A';
+ if(w===1){ // Monday
+  if(b==='B')return{sub:'Physiology',n:'Haematology Lab (Practical / SGD / DOAP) • Batch B'};
+  if(b==='C')return{sub:'Physiology',n:'Clinical Lab (Practical / SGD / DOAP) • Batch C'};
+  return{sub:'Biochemistry',n:'Biochemistry Lab (Practical / SGD / DOAP) • Batch A'};
+ }
+ if(w===2){ // Tuesday
+  if(b==='C')return{sub:'Physiology',n:'Haematology Lab (Practical / SGD / DOAP) • Batch C'};
+  if(b==='A')return{sub:'Physiology',n:'Clinical Lab (Practical / SGD / DOAP) • Batch A'};
+  return{sub:'Biochemistry',n:'Biochemistry Lab (Practical / SGD / DOAP) • Batch B'};
+ }
+ if(w===3){ // Wednesday
+  if(b==='A')return{sub:'Physiology',n:'Haematology Lab (Practical / SGD / DOAP) • Batch A'};
+  if(b==='B')return{sub:'Physiology',n:'Clinical Lab (Practical / SGD / DOAP) • Batch B'};
+  return{sub:'Biochemistry',n:'Biochemistry Lab (Practical / SGD / DOAP) • Batch C'};
+ }
+ return null;
+}
+
+// Phase I Timetable (Ref. No. ASIMSR & AH/Dean/UG26/2026/161, w.e.f. 19 Oct 2026)
+function slots(d){
+ const w=d.getDay();
+ if(!w)return[]; // Sunday
+ const b=(U&&U.cb)||'A';
+ const r=[];
+
+ if(w===1){ // Monday
+  const lab=practicalLabFor(1,b);
+  r.push(
+   {id:'s1',t:'9 to 10 AM',sub:'Physiology',ty:'T',n:'Lecture (L)'},
+   {id:'s2',t:'10 AM to 12 PM',sub:'Anatomy',ty:'P',n:'Dissection Hall (DH)'},
+   {id:'s3',t:'1 to 2 PM',sub:'Anatomy',ty:'T',n:'Lecture (L)'},
+   {id:'s4',t:'2 to 4 PM',sub:lab.sub,ty:'P',n:lab.n},
+   {id:'s5',t:'4 to 5 PM',sub:'Biochemistry',ty:'P',n:'Interactive session / SDL / Seminar'}
+  );
+ } else if(w===2){ // Tuesday
+  const lab=practicalLabFor(2,b);
+  r.push(
+   {id:'s1',t:'9 to 10 AM',sub:'Anatomy',ty:'T',n:'Lecture (L)'},
+   {id:'s2',t:'10 AM to 12 PM',sub:'Anatomy',ty:'P',n:'Dissection Hall (DH)'},
+   {id:'s3',t:'1 to 2 PM',sub:'Biochemistry',ty:'T',n:'Lecture (L)'},
+   {id:'s4',t:'2 to 4 PM',sub:lab.sub,ty:'P',n:lab.n},
+   {id:'s5',t:'4 to 5 PM',sub:'Anatomy',ty:'T',n:'Lecture (L)'}
+  );
+ } else if(w===3){ // Wednesday
+  const lab=practicalLabFor(3,b);
+  r.push(
+   {id:'s1',t:'9 to 10 AM',sub:'Biochemistry',ty:'T',n:'Lecture (L)'},
+   {id:'s2',t:'10 AM to 12 PM',sub:lab.sub,ty:'P',n:lab.n},
+   {id:'s3',t:'1 to 2 PM',sub:'Anatomy',ty:'P',n:'Interactive session / SDL / Seminar'},
+   {id:'s4',t:'2 to 4 PM',sub:'Anatomy',ty:'P',n:'Dissection Hall (DH)'},
+   {id:'s5',t:'4 to 5 PM',sub:'Physiology',ty:'T',n:'Lecture (L)'}
+  );
+ } else if(w===4){ // Thursday (FAP & Remaining students from FAP)
+  r.push(
+   {id:'fv',t:'9 AM to 12 PM',sub:'FAP',ty:'P',n:'FAP / Family Adoption Programme',grp:'fap'},
+   {id:'f0',t:'9 to 10 AM',sub:'Physiology',ty:'P',n:'SDL / SGT — Remaining students from FAP',grp:'fap'},
+   {id:'f1',t:'10 to 11 AM',sub:'Anatomy',ty:'P',n:'SDL / SGT — Remaining students from FAP',grp:'fap'},
+   {id:'f2',t:'11 AM to 12 PM',sub:'Biochemistry',ty:'P',n:'SDL / SGT — Remaining students from FAP',grp:'fap'},
+   {id:'s3',t:'1 to 3 PM',sub:'Anatomy',ty:'P',n:'Dissection Hall (DH)'},
+   {id:'s4',t:'3 to 5 PM',sub:'Biochemistry',ty:'P',n:'Tutorial / SGD / DOAP'}
+  );
+ } else if(w===5){ // Friday
+  const after27=d>WEEK27_END;
+  r.push(
+   {id:'s1',t:'9 to 10 AM',sub:'Anatomy',ty:'T',n:'Lecture (L)'},
+   {id:'s2',t:'10 AM to 12 PM',sub:'Anatomy',ty:'P',n:'Dissection Hall (DH)'},
+   {id:'s3',t:'1 to 3 PM',sub:'Physiology',ty:'P',n:'Tutorial / SGD / DOAP'},
+   after27
+    ?{id:'s4',t:'3 to 5 PM',sub:'Physiology',ty:'T',n:'Lecture (L) • After 27 weeks'}
+    :{id:'s4',t:'3 to 5 PM',sub:'AETCOM / ECE',ty:'P',n:'AETCOM / ECE (Anatomy / Physiology / Biochemistry)'}
+  );
+ } else if(w===6){ // Saturday
+  const oddSat=Math.ceil(d.getDate()/7)%2===1; // 1st, 3rd & 5th Saturday vs 2nd & 4th Saturday
+  r.push(
+   {id:'s1',t:'9 to 10 AM',sub:'Physiology',ty:'T',n:'Lecture (L)'},
+   {id:'s2',t:'10 to 11 AM',sub:oddSat?'Anatomy':'Physiology',ty:'T',n:oddSat?'Lecture (L) • 1st, 3rd & 5th Saturday':'Lecture (L) • 2nd & 4th Saturday'},
+   {id:'s3',t:'11 AM to 12 PM',sub:'Physiology',ty:'T',n:'Lecture (L)'},
+   {id:'s4',t:'1 to 3 PM',sub:'Anatomy',ty:'P',n:'Dissection Hall (DH)'},
+   {id:'s5',t:'3 to 4 PM',sub:'Community Medicine',ty:'T',n:'Lecture (L)'},
+   {id:'s6',t:'4 to 5 PM',sub:'Physiology',ty:'P',n:'Interactive session / SDL / Seminar'}
+  );
+ }
+ return r;
+}
+
+function stats(){
+ const m={};
+ const ensure=(sub,ty)=>{
+  const key=sub+'|'+ty;
+  return m[key]||(m[key]={sub,ty,tot:0,p:0,a:0,lockedTot:0,lockedP:0});
+ };
+
+ // 1. Seed all subjects appearing in the timetable so dropdowns & cards always exist
+ for(let d=new Date(START);d<=END;d.setDate(d.getDate()+1)){
+  for(const s of slots(d)){
+   if(s.id)ensure(s.sub,s.ty);
+  }
+ }
+
+ // 2. Apply locked monthly summaries (X present out of Y total classes)
+ const locks=U.monthlyLocks||{};
+ Object.entries(locks).forEach(([ym,ml])=>{
+  if(!ml||!ml.locked||!ml.entries)return;
+  Object.entries(ml.entries).forEach(([key,val])=>{
+   if(!val)return;
+   const [sub,ty]=key.split('|');
+   const o=ensure(sub,ty);
+   const lp=Math.max(0,parseInt(val.p)||0);
+   const ltot=Math.max(lp,parseInt(val.tot)||0);
+   o.p+=lp;
+   o.a+=(ltot-lp);
+   o.tot+=ltot;
+   o.lockedP+=lp;
+   o.lockedTot+=ltot;
+  });
+ });
+
+ // 3. Process days NOT in a locked month
+ for(let d=new Date(START);d<=END;d.setDate(d.getDate()+1)){
+  if(isMonthLocked(d))continue; // Greyed out & superseded by monthly summary
+  const rc=U.rec[iso(d)]||{};
+  const isPrep=isExamPrepDay(d);
+
+  for(const s of slots(d)){
+   if(!s.id)continue;
+   const o=ensure(s.sub,s.ty);
+   let v=rc[s.id];
+   if(isPrep&&v!=='C'){
+    v='A';
+   }
+   if(v==='C')continue;
+   o.tot++;
+   if(v==='P')o.p++;
+   else if(v==='A')o.a++;
+  }
+ }
+ return Object.values(m).map(calc);
+}
+
+function calc(o){
+ const t=(o.ty==='T'?U.tT:U.tP)/100,h=o.p+o.a,pct=h?o.p/h*100:null;
+ const need=Math.max(0,Math.ceil(t*o.tot-1e-9)-o.p),left=o.tot-h,skip=left-need;
+ return{...o,h,pct,t:t*100,need,left,skip,st:h===0?'new':pct>=t*100+5?'safe':pct>=t*100?'edge':'low',run:h&&pct<t*100?Math.ceil((t*h-o.p)/(1-t)-1e-9):0};
+}
+
+function agg(L){
+ const r={T:[0,0],P:[0,0]};
+ L.forEach(o=>{r[o.ty][0]+=o.p;r[o.ty][1]+=o.p+o.a});
+ const f=(a,b)=>b?a/b*100:null;
+ return{T:f(...r.T),P:f(...r.P),all:f(r.T[0]+r.P[0],r.T[1]+r.P[1])};
+}
+const fp=v=>v==null?'-':v.toFixed(1)+'%';
+const LBL={safe:'On track',edge:'Close to the limit',low:'Below target',new:'Not started'};
+
+function login(){return`<h1>Welcome</h1><small>Phase I (MBBS 2026 Batch) • Sign in to save your attendance on this phone.</small><div class="card"><label for="ln">Your name</label><input id="ln" type="text" autocomplete="name" maxlength="40"><label for="lp">Phone number</label><input id="lp" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit mobile number"><div class="err" id="le" role="alert"></div><button class="btn main" onclick="doLogin()">Continue</button></div><p class="m">There is no OTP check. Your marks are stored on this device under your number.</p>`}
+
+function doLogin(){
+ const n=$('#ln').value.trim(),p=$('#lp').value.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
+ if(!n){$('#le').textContent='Enter your name.';return}
+ if(p.length!==10){$('#le').textContent='Enter a 10-digit phone number.';return}
+ U=Object.assign(def(),LS(profileKey(p))||{});U.name=n;P=p;LS('mbbs1-26-cur',p);save();
+ theme();render();
+}
+
+const grid=(k)=>`<div class="grid" style="grid-template-columns:repeat(3,1fr)">${BATCHES.map(l=>`<button class="${U[k]===l?'on':''}" onclick="setS('${k}','${l}')">Batch ${l}</button>`).join('')}</div>${U[k]&&BATCH_ROLLS[U[k]]?`<small style="display:block;margin-top:8px">Selected: <b>Batch ${U[k]}</b> (${BATCH_ROLLS[U[k]]})</small>`:''}`;
+
+function setup(){return`<h1>Hey ${esc(U.name)}</h1><small>Pick your practical lab batch (Phase I — MBBS 2026 Batch).</small><div class="card"><b>Practical Lab Batch</b><br><small>Roll number-wise division for Physiology & Biochemistry practical labs</small>${grid('cb')}</div><button class="btn main" ${U.cb?'':'disabled'} onclick="finish()">Start tracking</button>`}
+
+function finish(){U.done=true;save();render()}
+
+function today(){
+ const k=iso(cur),rc=U.rec[k]||{},sl=slots(cur),g=agg(stats());
+ const mk=sl.filter(s=>rc[s.id]==='P'||rc[s.id]==='A'),pr=sl.filter(s=>rc[s.id]==='P').length;
+ const isPrep=isExamPrepDay(cur);
+ const locked=isMonthLocked(cur);
+ const curYm=ymOf(cur);
+
+ let h=`<h1>Hey ${esc(U.name)}</h1><small>Batch ${U.cb} (${BATCH_ROLLS[U.cb]||''})</small><div class="nav"><button class="ic" aria-label="Previous day" onclick="go(-1)">‹</button><div class="dt"><b style="font-size:20px">${cur.toLocaleDateString('en-IN',{weekday:'long'})}</b><br><small>${cur.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</small><br><input type="date" value="${k}" min="2026-10-19" max="2027-09-30" aria-label="Jump to date" onchange="jump(this.value)"></div><button class="ic" aria-label="Next day" onclick="go(1)">›</button></div>`;
+ 
+ if(locked){
+  h+=`<div class="card" style="border:1.5px solid var(--mut);background:color-mix(in srgb,var(--mut) 12%,var(--card))">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+    <div>
+     <b>🔒 ${fYm(curYm)} Locked via Monthly Summary</b><br>
+     <small>This month uses published X-of-Y attendance and is greyed out from daily edits. Manage it in <b>Overview</b>.</small>
+    </div>
+    <button class="btn" style="flex:none;padding:8px 12px;font-size:12px" onclick="sv('over')">Edit Month</button>
+   </div>
+  </div>`;
+ }
+
+ if(isPrep&&!locked){
+  h+=`<div class="card" style="border:1.5px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--card))"><b style="color:var(--warn)">📝 Exam Prep Leave Active</b><br><small>Exam mode is currently projecting absences for this day in your overall goals.</small></div>`;
+ }
+
+ h+=`<div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="tile"><small>Overall</small><b>${fp(g.all)}</b></div><div class="tile"><small>Theory</small><b>${fp(g.T)}</b></div><div class="tile"><small>Practical / DH / SDL</small><b>${fp(g.P)}</b></div></div>`;
+ 
+ if(!sl.length)return h+`<div class="card"><h3>${cur.getDay()?'No classes published yet':'Sunday, no classes'}</h3><small>${cur.getDay()?'The timetable runs from 19 Oct 2026 to 30 Sep 2027.':'Use the arrows to move to another day.'}</small></div>`;
+ 
+ const dis=locked?'disabled':'';
+ const lockCls=locked?'locked-slot':'';
+ const fapS=sl.filter(s=>s.grp==='fap'),rest=sl.filter(s=>s.grp!=='fap');
+ if(fapS.length)h+=`<div class="card ${lockCls}" style="border:1.5px dashed var(--acc)"><h3>FAP & SDL / SGT, remaining students</h3><small>Mark FAP if you attended Family Adoption Programme, or mark the SDL/SGT slots if you were among the remaining students from FAP that Thursday.</small>`+fapS.map(s=>{const v=rc[s.id];return`<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><div class="tm">${s.t}${locked?' • LOCKED':''}</div><b>${esc(s.sub)}</b><br><small>${esc(s.n)}</small><div class="acts"><button ${dis} class="p ${v==='P'?'on':''}" onclick="mark('${s.id}','P')">Present</button><button ${dis} class="a ${v==='A'?'on':''}" onclick="mark('${s.id}','A')">Absent</button><button ${dis} class="c ${v==='C'?'on':''}" onclick="mark('${s.id}','C')">Holiday</button></div></div>`}).join('')+`</div>`;
+ h+=rest.map(s=>{if(!s.id)return`<div class="card ${lockCls}"><div class="tm">${s.t}</div><h3>Class</h3><small>${s.info}</small></div>`;const v=rc[s.id];return`<div class="card slot ${lockCls}" style="--c:${SC[s.sub]||'#5d6b82'}"><div class="tm">${s.t}${locked?' • LOCKED':''}</div><h3>${esc(s.sub)}</h3><small>${esc(s.n)}</small><div class="acts"><button ${dis} class="p ${v==='P'?'on':''}" onclick="mark('${s.id}','P')">Present</button><button ${dis} class="a ${v==='A'?'on':''}" onclick="mark('${s.id}','A')">Absent</button><button ${dis} class="c ${v==='C'?'on':''}" onclick="mark('${s.id}','C')">Holiday</button></div></div>`}).join('');
+ if(!locked){
+  h+=`<div class="tools"><button class="btn" onclick="dayAll('P')">All present</button><button class="btn" onclick="dayAll('A')">All absent</button><button class="btn" onclick="dayAll('C')">Day off</button><button class="btn" onclick="dayAll()">Clear day</button></div>`;
+  if(mk.length)h+=`<p class="m" style="text-align:center">You attended ${pr} of ${mk.length} marked classes today.</p>`;
+ }
+ return h;
+}
+
+function card(o){
+ let msg=o.h===0?`${o.tot} classes in the published timetable.`:o.skip<0?`Target is out of reach. Your best possible is ${(100*(o.p+o.left)/o.tot).toFixed(0)}%.`:o.need>0?`Attend at least ${o.need} of the next ${o.left} classes.`:`You can skip ${o.skip} of the next ${o.left} classes.`;
+ if(o.run>0&&o.run<=o.left)msg+=` Attending the next ${o.run} in a row gets you back to ${o.t}%.`;
+ const lockNote=o.lockedTot>0?` (includes ${o.lockedP}/${o.lockedTot} from locked monthly summaries)`:'';
+ return`<div class="card"><div class="row"><div><h3>${esc(o.sub)}</h3><span class="chip ${o.st}">${LBL[o.st]}</span></div><div class="pc ${o.st}">${fp(o.pct)}</div></div><div class="bar" style="--c:${SC[o.sub]||'#5d6b82'}"><i style="width:${o.pct==null?0:o.pct}%"></i><b style="left:calc(${o.t}% - 1px)"></b></div><div class="m">${o.p} attended, ${o.a} missed, ${o.tot} in total${lockNote}. The line marks ${o.t}%.</div><div class="msg" style="margin-top:6px">${msg}</div></div>`;
+}
+
+function labRotationCard(){
+ const b=U.cb||'A';
+ const mon=practicalLabFor(1,b), tue=practicalLabFor(2,b), wed=practicalLabFor(3,b);
+ return`<div class="card">
+  <b>Practical Lab Rotation — Batch ${b} (${BATCH_ROLLS[b]||''})</b><br>
+  <small>Roll number-wise practical lab schedule (Mon–Wed):</small>
+  <div class="set" style="padding:8px 0"><span>Monday (2–4 PM)</span><span style="color:${SC[mon.sub]};font-weight:700;text-align:right">${esc(mon.n)}</span></div>
+  <div class="set" style="padding:8px 0"><span>Tuesday (2–4 PM)</span><span style="color:${SC[tue.sub]};font-weight:700;text-align:right">${esc(tue.n)}</span></div>
+  <div class="set" style="padding:8px 0"><span>Wednesday (10 AM–12 PM)</span><span style="color:${SC[wed.sub]};font-weight:700;text-align:right">${esc(wed.n)}</span></div>
+ </div>`;
+}
+
+function monthlySummaryCard(){
+ const pastMonths=getPastMonths();
+ const L=stats();
+ const subOpts=L.map(o=>`<option value="${o.sub}|${o.ty}" ${U.monthDraftKey===(o.sub+'|'+o.ty)?'selected':''}>${esc(o.sub)} (${o.ty==='T'?'Theory':'Practical / DH / SDL'})</option>`).join('');
+ const selYm=pastMonths.includes(U.monthDraftYm)?U.monthDraftYm:(pastMonths[pastMonths.length-1]||'');
+
+ let lockedListMarkup='';
+ const lockedEntries=Object.entries(U.monthlyLocks||{}).filter(([,v])=>v&&v.locked);
+ if(lockedEntries.length){
+  lockedListMarkup=`<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+   <b style="font-size:14px">🔒 Locked Months (Greyed out in daily calendar):</b>
+   ${lockedEntries.sort((a,b)=>a[0].localeCompare(b[0])).map(([ym,ml])=>{
+    const items=Object.entries(ml.entries||{});
+    return`<div style="margin-top:8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--bg) 75%,var(--card));border:1px solid var(--line)">
+     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <b>${fYm(ym)}</b>
+      <button class="btn" style="flex:none;padding:5px 10px;font-size:12px;color:var(--bad)" onclick="unlockMonth('${ym}')">Unlock Month</button>
+     </div>
+     <div style="margin-top:6px;display:flex;flex-direction:column;gap:4px">
+      ${items.length?items.map(([k,v])=>{
+       const[s,t]=k.split('|');
+       const pct=v.tot>0?((v.p/v.tot)*100).toFixed(1)+'%':'-';
+       return`<div style="display:flex;justify-content:space-between;align-items:center;font-size:13px">
+        <span>${esc(s)} <small>(${t==='T'?'Theory':'Practical'})</small></span>
+        <span><b>${v.p} / ${v.tot}</b> (${pct}) <button type="button" aria-label="Remove entry" style="border:0;background:transparent;color:var(--bad);font-weight:800;padding:0 4px" onclick="removeMonthlyEntry('${ym}','${k}')">×</button></span>
+       </div>`;
+      }).join(''):'<small>No subject counts entered yet — all daily marks in this month are frozen as 0.</small>'}
+     </div>
+    </div>`;
+   }).join('')}
+  </div>`;
+ }
+
+ if(!pastMonths.length){
+  return`<div class="card" style="border:1.5px solid var(--acc)">
+   <b>📅 Monthly Published Attendance (Up to Last Month)</b><br>
+   <small>Once the first month completes (after October 2026), you can enter college-published "X present out of Y classes" summaries here and lock completed months.</small>
+  </div>`;
+ }
+
+ return`<div class="card" style="border:1.5px solid var(--acc)">
+  <b>📅 Monthly Published Attendance (Up to Last Month)</b><br>
+  <small>Enter college-published monthly counts (<b>X present</b> out of <b>Y total classes</b>) for any completed month up to last month. Locking a month greys it out from daily edits so you don't have to backfill from 19 Oct.</small>
+  
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+   <div>
+    <label for="m-ym" style="margin-top:0">Completed Month</label>
+    <select id="m-ym" onchange="setS('monthDraftYm',this.value)">
+     ${pastMonths.map(ym=>`<option value="${ym}" ${ym===selYm?'selected':''}>${fYm(ym)}${isMonthLocked(ym)?' 🔒':''}</option>`).join('')}
+    </select>
+   </div>
+   <div>
+    <label for="m-sub" style="margin-top:0">Subject & Type</label>
+    <select id="m-sub" onchange="setS('monthDraftKey',this.value)">${subOpts}</select>
+   </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">
+   <div>
+    <label for="m-p" style="margin-top:0">Classes Present (X)</label>
+    <input id="m-p" type="number" min="0" max="500" placeholder="e.g. 18" value="${esc(U.monthDraftP)}" oninput="U.monthDraftP=this.value">
+   </div>
+   <div>
+    <label for="m-tot" style="margin-top:0">Total Classes (Y)</label>
+    <input id="m-tot" type="number" min="1" max="500" placeholder="e.g. 22" value="${esc(U.monthDraftTot)}" oninput="U.monthDraftTot=this.value">
+   </div>
+  </div>
+
+  <div class="err" id="m-err" role="alert" style="min-height:18px"></div>
+  <div class="tools" style="margin-top:6px;margin-bottom:0">
+   <button class="btn main" style="margin-top:0" onclick="saveMonthlyEntry('${selYm}')">Save & Lock ${fYm(selYm)}</button>
+  </div>
+  ${lockedListMarkup}
+ </div>`;
+}
+
+function saveMonthlyEntry(ym){
+ if(!ym)return;
+ const subKey=U.monthDraftKey||($('#m-sub')&&$('#m-sub').value);
+ const pRaw=$('#m-p')?$('#m-p').value:U.monthDraftP;
+ const totRaw=$('#m-tot')?$('#m-tot').value:U.monthDraftTot;
+ const err=$('#m-err');
+ const p=parseInt(pRaw,10);
+ const tot=parseInt(totRaw,10);
+ if(!subKey){if(err)err.textContent='Select a subject.';return}
+ if(isNaN(p)||p<0){if(err)err.textContent='Enter a valid number of present classes (0 or more).';return}
+ if(isNaN(tot)||tot<1){if(err)err.textContent='Enter total classes held (at least 1).';return}
+ if(p>tot){if(err)err.textContent='Present classes (X) cannot exceed total classes (Y).';return}
+
+ if(!U.monthlyLocks)U.monthlyLocks={};
+ if(!U.monthlyLocks[ym])U.monthlyLocks[ym]={locked:true,entries:{}};
+ U.monthlyLocks[ym].locked=true;
+ U.monthlyLocks[ym].entries[subKey]={p,tot};
+ U.monthDraftYm=ym;
+ U.monthDraftKey=subKey;
+ U.monthDraftP='';
+ U.monthDraftTot='';
+ save();
+ refresh();
+}
+
+function removeMonthlyEntry(ym,subKey){
+ if(!U.monthlyLocks||!U.monthlyLocks[ym])return;
+ delete U.monthlyLocks[ym].entries[subKey];
+ save();
+ refresh();
+}
+
+function unlockMonth(ym){
+ if(!U.monthlyLocks||!U.monthlyLocks[ym])return;
+ if(!confirm(`Unlock ${fYm(ym)}? Daily attendance buttons for ${fYm(ym)} will become editable again and the monthly X/Y override will be cleared.`))return;
+ delete U.monthlyLocks[ym];
+ save();
+ refresh();
+}
+
+function bunkSimulatorsUI(){
+ const L=stats();
+ const options=L.map(o=>`<option value="${o.sub}|${o.ty}" ${U.bunkSub===(o.sub+'|'+o.ty)?'selected':''}>${esc(o.sub)} (${o.ty==='T'?'Theory':'Practical / DH / SDL'})</option>`).join('');
+ const selKey=U.bunkSub||(L[0]?L[0].sub+'|'+L[0].ty:'');
+ const targetObj=L.find(o=>(o.sub+'|'+o.ty)===selKey)||L[0];
+
+ let customSimMarkup='';
+ if(targetObj){
+  const cnt=Math.max(1,parseInt(U.bunkCount)||1);
+  const targetPct=targetObj.t;
+  const newAttended=targetObj.p;
+  const newHeld=targetObj.h+cnt;
+  const newPct=newHeld>0?(newAttended/newHeld*100):0;
+  const isDropBelow=newPct<targetPct;
+  const diff=(targetObj.pct==null?0:targetObj.pct)-newPct;
+
+  customSimMarkup=`
+   <div style="margin-top:14px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--bg) 80%,var(--card));border:1px solid var(--line)">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+     <div><small>Current Attendance</small><br><b style="font-size:18px">${fp(targetObj.pct)}</b></div>
+     <div style="text-align:right"><small>After Bunking ${cnt} class${cnt>1?'es':''}</small><br><b style="font-size:20px;color:${isDropBelow?'var(--bad)':'var(--ok)'}">${fp(newPct)}</b></div>
+    </div>
+    <div style="margin-top:10px;font-size:13px" class="m">
+     ${isDropBelow?`<span style="color:var(--bad)">⚠️ Dropping by ${diff.toFixed(1)}% puts you below your ${targetPct}% requirement!</span>`:`<span style="color:var(--ok)">✅ Safe! You will remain above your ${targetPct}% requirement.</span>`}
+    </div>
+   </div>
+  `;
+ }
+
+ // --- SIMULATOR 2: Routine Morning / Evening Class Skip ---
+ const skipTime=U.routineSkipTime||'morn';
+ const skipDays=Array.isArray(U.routineSkipDays)?U.routineSkipDays:[6];
+ const weekDays=[['Monday',1],['Tuesday',2],['Wednesday',3],['Thursday',4],['Friday',5],['Saturday',6]];
+
+ let skippedMornCount=0, skippedEveCount=0;
+ const simTheoryStats={};
+ const currentTheoryStats={};
+
+ L.filter(o=>o.ty==='T').forEach(o=>{
+  simTheoryStats[o.sub]={sub:o.sub,p:o.p,h:o.h,tot:o.tot};
+  currentTheoryStats[o.sub]={p:o.p,h:o.h,tot:o.tot,pct:o.pct};
+ });
+
+ for(let d=new Date(START);d<=END;d.setDate(d.getDate()+1)){
+  if(isMonthLocked(d))continue; // Locked months already included in L
+  const w=d.getDay();
+  if(!w)continue;
+
+  const rc=U.rec[iso(d)]||{};
+  const isPrep=isExamPrepDay(d);
+  const sl=slots(d);
+  const shouldSkipDay=skipDays.includes(w);
+
+  for(const s of sl){
+   if(!s.id||s.ty!=='T')continue;
+   const sub=s.sub;
+   if(!simTheoryStats[sub])simTheoryStats[sub]={sub,p:0,h:0,tot:0};
+
+   const isMorn=s.t.startsWith('9 to 10 AM');
+   const isEve=s.t.startsWith('4 to 5 PM')||s.t.startsWith('3 to 5 PM');
+
+   let willSkipThisSlot=false;
+   if(shouldSkipDay){
+    if(skipTime==='morn'&&isMorn)willSkipThisSlot=true;
+    else if(skipTime==='eve'&&isEve)willSkipThisSlot=true;
+    else if(skipTime==='both'&&(isMorn||isEve))willSkipThisSlot=true;
+   }
+
+   const userMarked=rc[s.id];
+   
+   if(userMarked){
+    if(userMarked==='C')continue;
+   } else {
+    if(willSkipThisSlot){
+     if(isMorn)skippedMornCount++;
+     if(isEve)skippedEveCount++;
+     simTheoryStats[sub].h++;
+     continue;
+    } else if(isPrep){
+     simTheoryStats[sub].h++;
+     continue;
+    } else {
+     simTheoryStats[sub].p++;
+     simTheoryStats[sub].h++;
+    }
+   }
+  }
+ }
+
+ const simResults=Object.values(simTheoryStats).map(st=>{
+  const pct=st.h>0?(st.p/st.h*100):null;
+  const cur=currentTheoryStats[st.sub]||{pct:null};
+  return{...st,pct,curPct:cur.pct,diff:cur.pct!=null&&pct!=null?pct-cur.pct:0};
+ });
+
+ let totalSkipped=0;
+ if(skipTime==='morn')totalSkipped=skippedMornCount;
+ else if(skipTime==='eve')totalSkipped=skippedEveCount;
+ else totalSkipped=skippedMornCount+skippedEveCount;
+
+ let h=`<h1>Bunk Simulators</h1><small>Plan ahead and test the real impact on your Phase I attendance requirements before missing classes.</small>`;
+
+ h+=`
+  <div class="card" style="border:1.5px solid var(--acc)">
+   <b style="font-size:17px">1️⃣ Subject Class Bunk Simulator</b><br>
+   <small>Simulate missing a specific number of upcoming classes for any subject.</small>
+   <div style="margin-top:12px;display:grid;grid-template-columns:2fr 1fr;gap:10px">
+    <div>
+     <label for="bunk-sub" style="margin-top:0">Select Subject</label>
+     <select id="bunk-sub" onchange="setS('bunkSub',this.value)">${options}</select>
+    </div>
+    <div>
+     <label for="bunk-cnt" style="margin-top:0">Classes to Bunk</label>
+     <input id="bunk-cnt" type="number" min="1" max="50" value="${U.bunkCount||1}" onchange="setT('bunkCount',this.value)">
+    </div>
+   </div>
+   <div style="display:flex;gap:6px;margin-top:8px">
+    <button class="btn" style="padding:6px;font-size:12px" onclick="setT('bunkCount',1)">+1 Class</button>
+    <button class="btn" style="padding:6px;font-size:12px" onclick="setT('bunkCount',3)">+3 Classes</button>
+    <button class="btn" style="padding:6px;font-size:12px" onclick="setT('bunkCount',5)">+5 Classes (1 Wk)</button>
+   </div>
+   ${customSimMarkup}
+  </div>
+ `;
+
+ h+=`
+  <div class="card" style="border:1.5px solid var(--acc)">
+   <b style="font-size:17px">2️⃣ Morning & Evening Class Skip Simulator</b><br>
+   <small>Calculate projected final theory percentages if you routinely skip 9–10 AM morning or late-afternoon evening lectures.</small>
+   
+   <label style="margin-top:12px">Time Slot to Skip</label>
+   <div class="seg" style="margin-top:6px">
+    <button class="${skipTime==='morn'?'on':''}" onclick="setS('routineSkipTime','morn')">Morning (9–10 AM)</button>
+    <button class="${skipTime==='eve'?'on':''}" onclick="setS('routineSkipTime','eve')">Evening (Last Lecture)</button>
+    <button class="${skipTime==='both'?'on':''}" onclick="setS('routineSkipTime','both')">Both</button>
+   </div>
+
+   <label style="margin-top:12px">Select days to skip</label>
+   <small class="m">Toggle any combination of weekdays. Note: Thursday has no morning/evening theory lectures.</small>
+   <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px">
+    ${weekDays.map(([day,num])=>`<button type="button" class="btn ${skipDays.includes(num)?'on':''}" aria-pressed="${skipDays.includes(num)}" onclick="toggleRoutineDay(${num})" style="padding:9px 5px;font-size:12px">${skipDays.includes(num)?'✓ ':''}${day}</button>`).join('')}
+   </div>
+   <small class="m" style="display:block;margin-top:7px">${skipDays.length===0?'No weekdays selected':`${skipDays.length} day${skipDays.length===1?'':'s'} selected: ${weekDays.filter(([day,num])=>skipDays.includes(num)).map(([day])=>day).join(', ')}`}</small>
+
+   <div style="margin-top:14px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--bg) 80%,var(--card));border:1px solid var(--line)">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+     <div>
+      <small style="text-transform:uppercase;letter-spacing:.05em;font-weight:700">Projected Absences</small><br>
+      <b style="font-size:18px;color:var(--bad)">${totalSkipped} Classes Skipped</b>
+     </div>
+     <div style="text-align:right">
+      <small style="text-transform:uppercase;letter-spacing:.05em;font-weight:700">Theory Requirement</small><br>
+      <b style="font-size:18px">${U.tT}%</b>
+     </div>
+    </div>
+   </div>
+
+   <div style="margin-top:14px">
+    <b style="font-size:14px">Projected Theory Results by Subject:</b>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+     ${simResults.map(s=>{
+      const isLow=s.pct!=null&&s.pct<U.tT;
+      return `
+       <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)">
+        <div>
+         <b style="font-size:14px;color:${SC[s.sub]||'var(--ink)'}">${esc(s.sub)}</b><br>
+         <small class="m">Current: ${fp(s.curPct)}</small>
+        </div>
+        <div style="text-align:right">
+         <b style="font-size:16px;color:${isLow?'var(--bad)':'var(--ok)'}">${fp(s.pct)}</b>
+         <small style="display:block;font-size:11px;color:${s.diff<=0?'var(--bad)':'var(--ok)'}">${s.diff>=0?'+':''}${s.diff.toFixed(1)}%</small>
+        </div>
+       </div>
+      `;
+     }).join('')}
+    </div>
+   </div>
+  </div>
+ `;
+
+ return h;
+}
+
+function over(){
+ const L=stats(),g=agg(L),R=54,C=2*Math.PI*R,mn=Math.min(U.tT,U.tP),col=g.all==null?'var(--mut)':g.all>=mn+5?'var(--ok)':g.all>=mn?'var(--warn)':'var(--bad)';
+
+ let h=`<h1>Attendance</h1><small>Phase I (MBBS 2026 Batch) • Revised Time Table w.e.f. 19 Oct 2026 (Ref. No. ASIMSR & AH/Dean/UG26/2026/161).</small>`;
+
+ if(U.examModeEnabled){
+  h+=`<div class="card" style="border:1.5px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))">
+    <b style="color:var(--acc)">🎯 Exam Mode Enabled</b><br>
+    <small>Calculations assume skipping <b>${U.prepDaysI} days</b> before Internal I (15 Feb 2027) and <b>${U.prepDaysII} days</b> before Internal II (14 Jun 2027).</small>
+  </div>`;
+ }
+
+ h+=`<div class="card ring"><svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Overall attendance"><circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="70" cy="70" r="${R}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(g.all||0)/100*C} ${C}" transform="rotate(-90 70 70)"/><text x="70" y="78" text-anchor="middle" font-size="26" font-weight="800" fill="var(--ink)" font-family="inherit">${g.all==null?'-':Math.round(g.all)+'%'}</text></svg><div><div class="m">Theory</div><b style="font-size:19px">${fp(g.T)}</b><div class="m" style="margin-top:6px">Practical / DH / SDL</div><b style="font-size:19px">${fp(g.P)}</b></div></div>`;
+
+ h+=monthlySummaryCard();
+
+ [['T','Theory lectures',U.tT],['P','Practicals / DH / SGT / SDL',U.tP]].forEach(([ty,name,t])=>{
+  h+=`<h2>${name}</h2><small>Minimum required: ${t}%</small>`+(ty==='P'?labRotationCard():'');
+  h+=L.filter(o=>o.ty===ty).sort((a,b)=>a.sub.localeCompare(b.sub)).map(card).join('');
+ });
+ return h;
+}
+
+function sett(){
+ return`<h1>Settings</h1>
+<div class="card">
+<div class="set"><div><b>${esc(U.name)}</b><br><small>Phone ending ${P.slice(-4)} • Phase I (2026 Batch)</small></div><button class="btn" style="flex:none;padding:10px 16px" onclick="logout()">Log out</button></div>
+<div class="set" style="display:block"><b>Practical Lab Batch</b>${grid('cb')}<small style="display:block;margin-top:8px">Roll number-wise division for Physiology & Biochemistry practical labs on Mon, Tue & Wed.</small></div>
+<div class="set"><b>Theory minimum</b><div><input type="number" min="1" max="100" value="${U.tT}" aria-label="Theory minimum percent" onchange="setT('tT',this.value)"> %</div></div>
+<div class="set"><div><b>Practical / DH / SDL minimum</b></div><div><input type="number" min="1" max="100" value="${U.tP}" aria-label="Practical minimum percent" onchange="setT('tP',this.value)"> %</div></div>
+</div>
+
+<div class="card" style="border:1.5px solid var(--acc)">
+<div class="set" style="display:block;border-bottom:0">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <b style="font-size:15px">📚 Exam Mode</b><br>
+      <small>Simulates missing prep days before Internal I & II to recalculate targets</small>
+    </div>
+    <input type="checkbox" ${U.examModeEnabled?'checked':''} onchange="setS('examModeEnabled',this.checked)">
+  </div>
+  ${U.examModeEnabled?`
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div>
+        <small style="display:block;margin-bottom:4px">Days before Internal I<br>(15 Feb 2027)</small>
+        <input type="number" min="0" max="30" value="${U.prepDaysI}" style="width:100%" onchange="setT('prepDaysI',this.value)">
+      </div>
+      <div>
+        <small style="display:block;margin-bottom:4px">Days before Internal II<br>(14 Jun 2027)</small>
+        <input type="number" min="0" max="30" value="${U.prepDaysII}" style="width:100%" onchange="setT('prepDaysII',this.value)">
+      </div>
+    </div>
+  `:''}
+</div>
+</div>
+
+<div class="card">
+<div class="set" style="display:block;border-bottom:0"><b>Theme</b><div class="seg" style="margin-top:8px">${['auto','light','dark','oled'].map(t=>`<button class="${U.theme===t?'on':''}" onclick="setS('theme','${t}')">${t==='oled'?'OLED':t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div></div>
+</div>
+
+<div class="card"><b>Backup and transfer</b><br><small>Export a JSON backup or import one from another device. The app also keeps a separate local safety copy before replacing saved data.</small><div class="tools"><button class="btn" onclick="exportData()">Export data</button><button class="btn" onclick="document.getElementById('import-file').click()">Import data</button></div><input id="import-file" type="file" accept=".json,application/json" style="display:none" onchange="importData(this)"><div class="tools"><button class="btn" onclick="restoreSafetyCopy()">Restore previous local copy</button></div><small id="backup-msg" role="status"></small></div>
+
+<div class="card"><b>Reset attendance</b><br><small>Clears every daily mark and monthly lock saved for this account on this device.</small><div class="tools"><button class="btn" onclick="reset()">${armed?'Tap again to erase everything':'Reset all data'}</button></div></div>`;
+}
+
+function render(sc){
+ const on=U&&U.done;$('nav').hidden=!on;
+ $('#v').innerHTML=!U?login():!U.done?setup():view==='today'?today():view==='over'?over():view==='bunk'?bunkSimulatorsUI():sett();
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+ window.scrollTo(0,sc||0);
+}
+
+const refresh=()=>render(window.scrollY);
+function sv(v){view=v;armed=false;render()}
+function go(n){const d=new Date(cur);d.setDate(d.getDate()+n);cur=clamp(d);render()}
+function jump(v){if(!v)return;const p=v.split('-');cur=clamp(new Date(+p[0],p[1]-1,+p[2]));render()}
+function mark(id,v){
+ if(isMonthLocked(cur))return;
+ const k=iso(cur),r=U.rec[k]||(U.rec[k]={});
+ if(r[id]===v)delete r[id];else r[id]=v;
+ save();refresh();
+}
+function dayAll(v){
+ if(isMonthLocked(cur))return;
+ const k=iso(cur),eligible=slots(cur).filter(s=>s.id);
+ if(v==='A'&&!confirm('Mark all '+eligible.length+' scheduled classes as ABSENT for '+cur.toLocaleDateString('en-IN')+'? This will replace any existing marks for this day.'))return;
+ if(v==='P'&&!confirm('Mark all '+eligible.length+' scheduled classes as PRESENT for '+cur.toLocaleDateString('en-IN')+'? This will replace any existing marks for this day.'))return;
+ if(!v)delete U.rec[k];else{const r=U.rec[k]={};eligible.forEach(s=>{r[s.id]=v})}
+ save();refresh();
+}
+function toggleRoutineDay(day){
+ const current=Array.isArray(U.routineSkipDays)?U.routineSkipDays:[6];
+ U.routineSkipDays=current.includes(day)?current.filter(d=>d!==day):[...current,day].sort((a,b)=>a-b);
+ save();refresh();
+}
+function setS(k,v){U[k]=v;save();theme();refresh()}
+function setT(k,v){U[k]=Math.max(0,+v||0);save();refresh()}
+function reset(){if(!armed){armed=true;refresh();return}U.rec={};U.monthlyLocks={};armed=false;save();refresh()}
+function logout(){LS('mbbs1-26-cur',null);U=null;P='';view='today';theme();render()}
+function exportData(){
+ if(!U)return;
+ const backup={app:'attendance-sarthi-p1-26',formatVersion:2,schemaVersion:DATA_SCHEMA_VERSION,exportedAt:new Date().toISOString(),data:U};
+ const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='attendance-sarthi-p1-26-backup-'+iso(TOD)+'.json';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ const m=$('#backup-msg');if(m)m.textContent='Backup file created. Check your Downloads or Files app.';
+}
+function importData(input){
+ const file=input.files&&input.files[0];if(!file)return;
+ const msg=$('#backup-msg');
+ const fail=t=>{if(msg)msg.textContent=t;input.value=''};
+ if(file.size>5*1024*1024){fail('File is too large. Choose a backup under 5 MB.');return}
+ const reader=new FileReader();
+ reader.onerror=()=>fail('Could not read that file. Please try again.');
+ reader.onload=()=>{
+  let backup;
+  try{backup=JSON.parse(reader.result)}catch(e){fail('That file is not valid JSON.');return}
+  const d=backup&&backup.data;
+  const valid=backup&&['attendance-sarthi-p1-26','attendance-sarthi'].includes(backup.app)&&[1,2].includes(backup.formatVersion)&&d&&typeof d==='object'&&!Array.isArray(d)&&d.rec&&typeof d.rec==='object'&&!Array.isArray(d.rec);
+  if(!valid){fail('This is not a recognised Attendance Sarthi Phase I backup. Your current data is unchanged.');return}
+  const validMarks=Object.entries(d.rec).every(([date,marks])=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&marks&&typeof marks==='object'&&!Array.isArray(marks)&&Object.entries(marks).every(([id,v])=>['s1','s2','s3','s4','s5','s6','f0','f1','f2','fv'].includes(id)&&['P','A','C'].includes(v)));
+  if(!validMarks){fail('The backup contains invalid attendance records. Your current data is unchanged.');return}
+  
+  let diffWarning='';
+  if(d.name&&U.name&&d.name.trim().toLowerCase()!==U.name.trim().toLowerCase()){
+   diffWarning+=`
+
+⚠️ WARNING: This backup belongs to "${d.name}", but you are currently logged in as "${U.name}".`;
+  }
+  if(d.cb&&U.cb&&d.cb!==U.cb){
+   diffWarning+=`
+
+⚠️ WARNING: This backup is for Batch "${d.cb}", but your current batch is Batch "${U.cb}".`;
+  }
+
+  if(!confirm('Import this backup into the currently signed-in profile?'+diffWarning+'
+
+The app will first save a separate local safety copy of the current data. Importing will then replace the current attendance marks and settings. Continue?')){fail('Import cancelled. Your current data is unchanged.');return}
+  
+  makeSafetyCopy(P);
+  U=Object.assign(def(),d,{rec:d.rec,monthlyLocks:d.monthlyLocks||{}});
+  LS(profileKey(P),U);theme();input.value='';armed=false;view='set';render();
+  const m=$('#backup-msg');if(m)m.textContent='Backup imported successfully.';
+ };
+ reader.readAsText(file);
+}
+function restoreSafetyCopy(){
+ const msg=$('#backup-msg');
+ let snap;
+ try{snap=JSON.parse(localStorage.getItem(safetyKey(P))||'null')}catch(e){snap=null}
+ if(!snap||snap.app!=='attendance-sarthi-p1-26-safety'||typeof snap.raw!=='string'){
+  if(msg)msg.textContent='No local safety copy is available on this device yet.';
+  return;
+ }
+ let previous;
+ try{previous=JSON.parse(snap.raw)}catch(e){
+  if(msg)msg.textContent='The saved safety copy could not be read. Current data has not been changed.';
+  return;
+ }
+ if(!previous||typeof previous!=='object'||Array.isArray(previous)||!previous.rec||typeof previous.rec!=='object'||Array.isArray(previous.rec)){
+  if(msg)msg.textContent='The saved safety copy failed validation. Current data has not been changed.';
+  return;
+ }
+ if(!confirm('Restore the previous local copy saved on '+new Date(snap.savedAt).toLocaleString()+'? This will replace the currently loaded profile. A copy of the current data will be saved first.'))return;
+ makeSafetyCopy(P);
+ U=Object.assign(def(),previous,{monthlyLocks:previous.monthlyLocks||{}});
+ LS(profileKey(P),U);theme();armed=false;view='set';render();
+ const m=$('#backup-msg');if(m)m.textContent='Previous local copy restored.';
+}
+theme();render();
+</script>
+</body>
+</html>
