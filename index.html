@@ -906,19 +906,13 @@ function importData(input){
   
   let diffWarning='';
   if(d.name&&U.name&&d.name.trim().toLowerCase()!==U.name.trim().toLowerCase()){
-   diffWarning+=`
-
-⚠️ WARNING: This backup belongs to "${d.name}", but you are currently logged in as "${U.name}".`;
+   diffWarning+=`\n\n⚠️ WARNING: This backup belongs to "${d.name}", but you are currently logged in as "${U.name}".`;
   }
   if(d.cb&&U.cb&&d.cb!==U.cb){
-   diffWarning+=`
-
-⚠️ WARNING: This backup is for Batch "${d.cb}", but your current batch is Batch "${U.cb}".`;
+   diffWarning+=`\n\n⚠️ WARNING: This backup is for Batch "${d.cb}", but your current batch is Batch "${U.cb}".`;
   }
 
-  if(!confirm('Import this backup into the currently signed-in profile?'+diffWarning+'
-
-The app will first save a separate local safety copy of the current data. Importing will then replace the current attendance marks and settings. Continue?')){fail('Import cancelled. Your current data is unchanged.');return}
+  if(!confirm('Import this backup into the currently signed-in profile?'+diffWarning+'\n\nThe app will first save a separate local safety copy of the current data. Importing will then replace the current attendance marks and settings. Continue?')){fail('Import cancelled. Your current data is unchanged.');return}
   
   makeSafetyCopy(P);
   U=Object.assign(def(),d,{rec:d.rec,monthlyLocks:d.monthlyLocks||{}});
